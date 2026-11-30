@@ -64,6 +64,7 @@ describe(getSafeQueryParams, () => {
 
     const result = getSafeQueryParams({
       search: '?valid=john&invalid=not-a-number',
+      // @ts-expect-error invalid schema with number
       schema: schemaWithTypes,
     })
 
@@ -120,6 +121,7 @@ describe(getSafeQueryParams, () => {
 
     const result = getSafeQueryParams({
       search: '?valid=john&invalid1=not-a-number&invalid2=also-not-a-number',
+      // @ts-expect-error invalid schema with number
       schema: schemaWithMultipleErrors,
     })
 
@@ -138,6 +140,7 @@ describe(getSafeQueryParams, () => {
 
     const result = getSafeQueryParams({
       search: '?field1=not-a-number&field2=also-not-a-number',
+      // @ts-expect-error invalid schema
       schema: schemaWithAllInvalid,
     })
 
@@ -152,6 +155,7 @@ describe(getSafeQueryParams, () => {
 
     const result = getSafeQueryParams({
       search: '?tags=a&tags=b&tags=c',
+      // @ts-expect-error schema include number
       schema: schemaWithArray,
     })
 
@@ -167,6 +171,7 @@ describe(getSafeQueryParams, () => {
 
     const result = getSafeQueryParams({
       search: '?tags=valid&tags=other&count=not-a-number',
+      // @ts-expect-error schema include number
       schema: schemaWithArray,
     })
 

@@ -141,6 +141,28 @@ When the route has no schema, pass one inline:
 const { queryParams, setQueryParams } = useSafeQueryParams({ schema: Schema })
 ```
 
+### useSyncQueryParamsFilter
+
+Synchronizes filter values with the URL query params, making filters shareable and persistent.
+The URL is the source of truth: `filterValues` derives from the query params (parsed by the
+schema) over `defaultValues`, and `setFilterValues` writes the new filters back to the URL,
+replacing the current history entry.
+
+```tsx
+const filterSchema = z.object({
+  organizationId: z.string().optional(),
+  volumeTypes: z.array(z.string()).optional(),
+})
+
+const { filterValues, setFilterValues } = useSyncQueryParamsFilter({
+  schema: filterSchema,
+  defaultValues,
+})
+```
+
+Only the schema keys are synchronized: keys outside the schema stay at their default and never
+touch the URL, and setting a key to `undefined` clears its param.
+
 ### useNavigate
 
 A polyfill of [useNavigate](https://reactrouter.com/6.30.3/hooks/use-navigate) with the same interface.

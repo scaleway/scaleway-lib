@@ -64,8 +64,7 @@ export const useSafeQueryParams = <T extends ZodObjectAny>({
   const safeQueryParamsRes = useMemo(
     () =>
       getSafeQueryParams({
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        schema: schema as T,
+        schema,
         search,
         treatKeysAsArray,
       }),
