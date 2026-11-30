@@ -2,7 +2,8 @@ import { act, renderHook } from '@testing-library/react'
 import { createMemoryHistory } from 'history'
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { MemoryRouter, Route, useSafeQueryParams } from '../index'
+import { stringToBoolean } from '../helpers/stringToBoolean'
+import { createRoute, MemoryRouter, Route, useSafeQueryParams } from '../index'
 import { Router } from '../Router'
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
@@ -39,6 +40,135 @@ describe(useSafeQueryParams, () => {
       name: 'john',
       age: '30',
     })
+  })
+
+  it('accepts a route with attached schema', () => {
+    const route = createRoute('/test').withSafeQueryParams(schema)
+
+    const { result } = renderHook(() => useSafeQueryParams(route), {
+      wrapper: ({ children }) => (
+        <MemoryRouter initialEntries={['/test?name=john&age=30']}>
+          <Route>{children}</Route>
+        </MemoryRouter>
+      ),
+    })
+
+    expect(result.current.queryParams).toStrictEqual({
+      name: 'john',
+      age: '30',
+    })
+    expect(result.current.setQueryParams).toBeTypeOf('function')
+  })
+
+  it('parses enum and array query params from a route', () => {
+    const route = createRoute('/test').withSafeQueryParams(
+      z.object({
+        region: z.enum(['fr-par', 'nl-ams']),
+        tags: z.array(z.string()).optional(),
+      }),
+    )
+
+    const { result } = renderHook(() => useSafeQueryParams(route), {
+      wrapper: ({ children }) => (
+        <MemoryRouter initialEntries={['/test?region=fr-par&tags=admin&tags=user']}>
+          <Route>{children}</Route>
+        </MemoryRouter>
+      ),
+    })
+
+    expect(result.current.queryParams).toStrictEqual({
+      region: 'fr-par',
+      tags: ['admin', 'user'],
+    })
+  })
+
+  it('handles booleans as string enums from a route', () => {
+    const history = createMemoryHistory({ initialEntries: ['/test?active=true'] })
+    const route = createRoute('/test').withSafeQueryParams(z.object({ active: z.enum(['true', 'false']).optional() }))
+
+    const { result } = renderHook(() => useSafeQueryParams(route), {
+      wrapper: ({ children }) => (
+        <Router history={history}>
+          <Route>{children}</Route>
+        </Router>
+      ),
+    })
+
+    // the URL stays strings: coerce on the consumer side
+    const isActive = result.current.queryParams.active === 'true'
+    expect(isActive).toBe(true)
+
+    act(() => {
+      result.current.setQueryParams({ active: 'false' })
+    })
+
+    expect(history.location.search).toBe('active=false')
+  })
+
+  it('parses stringToBoolean params as booleans from a route', () => {
+    const history = createMemoryHistory({ initialEntries: ['/test?active=true'] })
+    const route = createRoute('/test').withSafeQueryParams(z.object({ active: stringToBoolean.optional() }))
+
+    const { result } = renderHook(() => useSafeQueryParams(route), {
+      wrapper: ({ children }) => (
+        <Router history={history}>
+          <Route>{children}</Route>
+        </Router>
+      ),
+    })
+
+    // the URL stays strings, the transform coerces them on read
+    expect(result.current.queryParams).toStrictEqual({ active: true })
+
+    act(() => {
+      result.current.setQueryParams({ active: false })
+    })
+
+    expect(history.location.search).toBe('active=false')
+  })
+
+  it('parses arrays of enum values from a route', () => {
+    const route = createRoute('/test').withSafeQueryParams(
+      z.object({ status: z.array(z.enum(['created', 'running'])).optional() }),
+    )
+
+    const { result } = renderHook(() => useSafeQueryParams(route), {
+      wrapper: ({ children }) => (
+        <MemoryRouter initialEntries={['/test?status=created&status=running']}>
+          <Route>{children}</Route>
+        </MemoryRouter>
+      ),
+    })
+
+    expect(result.current.queryParams).toStrictEqual({ status: ['created', 'running'] })
+  })
+
+  it('setQueryParams works with a route with attached schema', () => {
+    const history = createMemoryHistory({
+      initialEntries: [
+        {
+          pathname: '/test',
+          search: 'existing=value',
+        },
+      ],
+    })
+
+    const route = createRoute('/test').withSafeQueryParams(schema)
+
+    const { result } = renderHook(() => useSafeQueryParams(route), {
+      wrapper: ({ children }) => (
+        <Router history={history}>
+          <Route>{children}</Route>
+        </Router>
+      ),
+    })
+
+    act(() => {
+      result.current.setQueryParams({ name: 'john' })
+    })
+
+    expect(history.location.search).toContain('existing=value')
+    expect(history.location.search).toContain('name=john')
   })
 
   it('setQueryParams with keepExisting=true (default)', () => {

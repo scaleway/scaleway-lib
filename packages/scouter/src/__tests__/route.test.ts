@@ -1,6 +1,8 @@
 // oxlint-disable typescript/no-unsafe-type-assertion typescript/no-unsafe-argument
 import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
 import { buildQueryString, createRoute, isRoute } from '../helpers/route'
+import { stringToBoolean } from '../helpers/stringToBoolean'
 
 describe('route helpers', () => {
   describe(createRoute, () => {
@@ -77,6 +79,74 @@ describe('route helpers', () => {
       const routeWithQueryParams = route.withQueryParams<{ filter?: string }>()
       expect(routeWithQueryParams.path).toBe('/users')
       expect(routeWithQueryParams.link).toBeTypeOf('function')
+    })
+
+    it('route.withSafeQueryParams(schema) attaches the zod schema to the route', () => {
+      const schema = z.object({ filter: z.string().optional() })
+      const route = createRoute('/users').withSafeQueryParams(schema)
+      expect(route.schema).toBe(schema)
+      expect(route.path).toBe('/users')
+      expect(isRoute(route)).toBe(true)
+    })
+
+    it('route.withSafeQueryParams(schema) link with typed queryParams', () => {
+      const schema = z.object({ tab: z.string().optional() })
+      const route = createRoute('/users/:id').withSafeQueryParams(schema)
+      expect(route.link({ id: '123' }, { tab: 'profile' }, 'bio')).toBe('/users/123?tab=profile#bio')
+    })
+
+    it('route.withSafeQueryParams(schema) accepts string enums', () => {
+      const schema = z.object({ region: z.enum(['fr-par', 'nl-ams']) })
+      const route = createRoute('/images').withSafeQueryParams(schema)
+      expect(route.link(undefined, { region: 'fr-par' })).toBe('/images?region=fr-par')
+      // @ts-expect-error invalid region literal
+      route.link(undefined, { region: 'xx-xxx' })
+    })
+
+    it('route.withSafeQueryParams(schema) handles booleans as string enums', () => {
+      const schema = z.object({ active: z.enum(['true', 'false']) })
+      const route = createRoute('/users').withSafeQueryParams(schema)
+      expect(route.link(undefined, { active: 'true' })).toBe('/users?active=true')
+      // @ts-expect-error booleans stay strings in the URL
+      route.link(undefined, { active: true })
+    })
+
+    it('route.withSafeQueryParams(schema) accepts arrays of enums', () => {
+      const schema = z.object({ status: z.array(z.enum(['created', 'running'])).optional() })
+      const route = createRoute('/instances').withSafeQueryParams(schema)
+      const result = route.link(undefined, { status: ['created', 'running'] })
+      expect(result).toContain('status=created')
+      expect(result).toContain('status=running')
+    })
+
+    it('route.withSafeQueryParams(schema) accepts string arrays', () => {
+      const schema = z.object({ tags: z.array(z.string()).optional() })
+      const route = createRoute('/users').withSafeQueryParams(schema)
+      const result = route.link(undefined, { tags: ['admin', 'dev'] })
+      expect(result).toContain('tags=admin')
+      expect(result).toContain('tags=dev')
+    })
+
+    it('route.withSafeQueryParams(schema) accepts transforms like stringToBoolean', () => {
+      const schema = z.object({ active: stringToBoolean.optional() })
+      const route = createRoute('/users').withSafeQueryParams(schema)
+      // link() takes the string form: the URL stays strings
+      expect(route.link(undefined, { active: 'true' })).toBe('/users?active=true')
+      // @ts-expect-error booleans are never written to the URL
+      route.link(undefined, { active: true })
+    })
+
+    it('route.withSafeQueryParams(schema) rejects schemas with non-string values', () => {
+      const schema = z.object({ page: z.coerce.number() })
+      // @ts-expect-error only schemas resolving to string | string[] values are accepted
+      const route = createRoute('/users').withSafeQueryParams(schema)
+      expect(route.path).toBe('/users')
+    })
+
+    it('route.withQueryParams() stays type-only and attaches no schema', () => {
+      const route = createRoute('/users')
+      expect(route.withQueryParams<{ filter?: string }>()).toBe(route)
+      expect(route.schema).toBeUndefined()
     })
   })
 

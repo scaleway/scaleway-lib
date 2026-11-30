@@ -55,24 +55,65 @@ userRoute.link({ id: '42' }, { tab: 'settings' }) // -> '/users/42?tab=settings'
 userRoute.link({ id: '42' }, null, 'profile') // -> '/users/42#profile'
 ```
 
+`withQueryParams<Type>()` types the query params of `link` without any runtime value, while
+`withSafeQueryParams(schema)` is the only one that attaches a zod schema to the route, so
+`useSafeQueryParams` can read and validate the params straight from it. The schema must take
+`string` or `string[]` values as input (string literals, enums, string arrays) — the URL stays
+strings everywhere, so e.g. `z.coerce.number()` is rejected at compile time. Transforms are
+allowed and only change the parsed values on the read side:
+
+```ts
+import { createRoute } from '@scaleway/scouter'
+import { z } from 'zod'
+
+// 'true' in the URL, `true` from useSafeQueryParams
+const stringToBoolean = z.string().transform(value => value === 'true')
+
+const active = createRoute('/users').withSafeQueryParams(z.object({ active: stringToBoolean.optional() }))
+```
+
+Why strings only? Some routers (e.g. TanStack) parse search values into JSON primitives before
+validation, so `z.number()` or `z.boolean()` appear to work — at the cost of a hidden parse
+layer between the URL and the schema. scouter keeps the string form end to end: coercion belongs
+to the schema, as an explicit transform, so reading and writing stay symmetrical and invalid
+values land in the hook's `errors` instead of breaking the page. The compile-time enforcement
+makes that contract visible at the schema definition site. The `StringValuesSchema` type is
+exported, so wrappers around `withSafeQueryParams` / `useSafeQueryParams` can enforce the same
+rule on their own schema parameters.
+
 ### useSafeQueryParams
 
 A hook to read and update query params while guaranteeing they match a zod schema.
 
+Pass a route created with `.withSafeQueryParams(schema)` so the page never has to import the
+schema separately, or a plain `{ schema }` object. In both forms the schema must take
+`string`/`string[]` values as input, exactly like `withSafeQueryParams` — a schema that cannot
+validate query strings is rejected at compile time:
+
 ```tsx
-import { useSafeQueryParams } from '@scaleway/scouter'
+import { createRoute, useRouteParams, useSafeQueryParams } from '@scaleway/scouter'
 import { z } from 'zod'
 
-const Schema = z.object({
-  model: z.string(),
+const ImagesQuerySchema = z.object({
+  namespaceId: z.string().optional(),
 })
 
+const paths = {
+  images: {
+    index: createRoute('/registry/:region/images').withSafeQueryParams(ImagesQuerySchema),
+  },
+}
+
 const Component = () => {
-  const { queryParams, setQueryParams } = useSafeQueryParams({ schema: Schema })
+  const { region } = useRouteParams(paths.images.index)
+  const { queryParams, setQueryParams } = useSafeQueryParams(paths.images.index)
+
+  // { namespaceId?: string }, typed and validated
+  const { namespaceId } = queryParams
 
   return (
     <button
-      onClick={() => setQueryParams({ model: 'test' })} // typed: passing `123` is a TS error
+      onClick={() => setQueryParams({ namespaceId: 'x' })} // typed: passing `123` is a TS error
     >
       {JSON.stringify(queryParams)}
     </button>
@@ -89,6 +130,15 @@ const Schema = z.object({
 
 const { queryParams } = useSafeQueryParams({ schema: Schema, treatKeysAsArray: ['tag'] })
 // /?tag=admin -> { tag: ['admin'] }
+```
+
+The schema stays reachable on the route itself via `paths.images.index.schema`, reusable
+anywhere else (forms, tests, ...).
+
+When the route has no schema, pass one inline:
+
+```tsx
+const { queryParams, setQueryParams } = useSafeQueryParams({ schema: Schema })
 ```
 
 ### useNavigate
