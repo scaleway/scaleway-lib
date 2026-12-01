@@ -2,7 +2,7 @@ import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
 import type { StringValuesSchema } from '../helpers/route'
 import { createRoute } from '../helpers/route'
-import type { useSafeQueryParams } from '../helpers/useSafeQueryParams'
+import { useSafeQueryParams } from '../helpers/useSafeQueryParams'
 
 // the exact type a violating schema resolves to — what the compiler shows when rejecting
 // a withSafeQueryParams schema
@@ -84,5 +84,15 @@ describe('withSafeQueryParams ↔ useSafeQueryParams', () => {
     // reading/writing: the URL may be missing it, the hook keeps everything optional
     expectTypeOf<ReadQueryParams['region']>().toEqualTypeOf<string | undefined>()
     expectTypeOf<WriteQueryParams['region']>().toEqualTypeOf<string | undefined>()
+  })
+
+  it('accepts treatKeysAsArray alongside a route, keys validated by the schema', () => {
+    const route = createRoute('/y').withSafeQueryParams(z.object({ tag: z.array(z.string()).optional() }))
+
+    const { queryParams } = useSafeQueryParams({ ...route, treatKeysAsArray: ['tag'] })
+    expectTypeOf(queryParams.tag).toEqualTypeOf<string[] | undefined>()
+
+    // @ts-expect-error treatKeysAsArray only accepts schema keys
+    useSafeQueryParams({ ...route, treatKeysAsArray: ['nope'] })
   })
 })

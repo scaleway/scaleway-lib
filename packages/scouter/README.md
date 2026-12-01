@@ -130,6 +130,13 @@ const { queryParams } = useSafeQueryParams({ schema: Schema, treatKeysAsArray: [
 // /?tag=admin -> { tag: ['admin'] }
 ```
 
+When calling the hook with a route, `treatKeysAsArray` is not part of the route — spread it
+alongside the route, keys still validated by the schema:
+
+```tsx
+const { queryParams } = useSafeQueryParams({ ...paths.images.index, treatKeysAsArray: ['tag'] })
+```
+
 The schema stays reachable on the route itself via `paths.images.index.schema`, reusable
 anywhere else (forms, tests, ...).
 

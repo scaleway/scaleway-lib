@@ -148,6 +148,17 @@ describe('route helpers', () => {
       expect(route.withQueryParams<{ filter?: string }>()).toBe(route)
       expect(route.schema).toBeUndefined()
     })
+
+    it('route.withSafeQueryParams(schema) does not mutate the original route', () => {
+      const route = createRoute('/users')
+      const schemaA = z.object({ a: z.string().optional() })
+      const schemaB = z.object({ b: z.string().optional() })
+      const routeA = route.withSafeQueryParams(schemaA)
+      const routeB = route.withSafeQueryParams(schemaB)
+      expect(route.schema).toBeUndefined()
+      expect(routeA.schema).toBe(schemaA)
+      expect(routeB.schema).toBe(schemaB)
+    })
   })
 
   describe(isRoute, () => {
