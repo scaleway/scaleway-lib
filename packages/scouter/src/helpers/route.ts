@@ -8,9 +8,8 @@ type LinkArgs<RoutePath extends string, QueryParams extends QueryParamsBase> = L
   RouteParams<RoutePath>,
   QueryParams
 >
-// oxlint-disable-next-line typescript/no-explicit-any
-type ZodObjectAny = z.ZodObject<any>
-type QueryParamsSchemaBase = ZodObjectAny | undefined
+
+type QueryParamsSchemaBase = z.ZodObject<z.ZodRawShape> | undefined
 
 type NilIfEmpty<T> = keyof T extends never ? null | undefined : T
 
@@ -22,17 +21,10 @@ type LinkParamsTuple<Params, QueryParams> = QueryParams extends null
     ? [params?: NilIfEmpty<Params>, queryParams?: QueryParams, hash?: string]
     : [params: Params, queryParams?: QueryParams, hash?: string]
 
-// withSafeQueryParams schemas must take query-param compatible values as INPUT: strings or string arrays — that's what link() writes in the URL.
-export type StringValuesRecord = Record<string, string | string[] | undefined>
-
-export type StringValuesSchema<Schema extends ZodObjectAny> =
-  z.input<Schema> extends StringValuesRecord
+export type StringValuesSchema<Schema extends z.ZodObject<z.ZodRawShape>> =
+  z.input<Schema> extends Record<string, string | string[] | undefined>
     ? Schema
     : { error: 'query params schemas must take string | string[] values as input' }
-
-type WithSafeQueryParamsFn<Path extends string> = <Schema extends ZodObjectAny>(
-  schema: StringValuesSchema<Schema>,
-) => RouteObj<Path, z.input<Schema> & StringValuesRecord, Schema>
 
 export type RouteObj<
   Path extends string,
@@ -41,7 +33,11 @@ export type RouteObj<
 > = {
   withQueryParams: <NewQueryParams extends QueryParamsBase>() => RouteObj<Path, NewQueryParams>
 
-  withSafeQueryParams: WithSafeQueryParamsFn<Path>
+  withSafeQueryParams: <Schema extends z.ZodObject<z.ZodRawShape>>(
+    schema: z.input<Schema> extends Record<string, string | string[] | undefined>
+      ? Schema
+      : { error: 'query params schemas must take string | string[] values as input' },
+  ) => RouteObj<Path, z.infer<z.input<Schema>>, Schema>
 
   readonly path: Path
 
