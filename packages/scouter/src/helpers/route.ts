@@ -39,13 +39,29 @@ export type RouteObj<
 
   withSafeQueryParams: <Schema extends z.ZodObject<z.ZodRawShape>>(
     schema: StringValuesSchema<Schema>,
-  ) => RouteObj<Path, z.input<Schema> & StringValuesRecord, Schema>
+  ) => SafeRouteObj<Path, Schema>
 
   readonly path: Path
 
   readonly schema: QueryParamsSchema
 
   link: (...args: LinkArgs<Path & string, QueryParams>) => string
+}
+
+/**
+ * A route created by `withSafeQueryParams`: `link()` takes exactly the schema's input
+ * keys, with no index signature — a typo'd query param key is a compile error, and the
+ * runtime object is a plain RouteObj carrying `schema`.
+ */
+export type SafeRouteObj<Path extends string, Schema extends z.ZodObject<z.ZodRawShape>> = Omit<
+  RouteObj<Path, z.input<Schema> & StringValuesRecord, Schema>,
+  'link' | 'withSafeQueryParams'
+> & {
+  withSafeQueryParams: <NewSchema extends z.ZodObject<z.ZodRawShape>>(
+    schema: StringValuesSchema<NewSchema>,
+  ) => SafeRouteObj<Path, NewSchema>
+
+  link: (...args: LinkParamsTuple<RouteParams<Path & string>, z.input<Schema>>) => string
 }
 
 export type RouteObjAny = {

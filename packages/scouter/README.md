@@ -57,7 +57,8 @@ userRoute.link({ id: '42' }, null, 'profile') // -> '/users/42#profile'
 
 `withQueryParams<Type>()` types the query params of `link` without any runtime value, while
 `withSafeQueryParams(schema)` is the only one that attaches a zod schema to the route, so
-`useSafeQueryParams` can read and validate the params straight from it. The schema must take
+`useSafeQueryParams` can read and validate the params straight from it. `link()` takes exactly
+the schema's input keys — a typo'd query param key is a compile error. The schema must take
 `string` or `string[]` values as input (string literals, enums, string arrays) — the URL stays
 strings everywhere, so e.g. `z.coerce.number()` is rejected at compile time. Transforms are
 allowed and only change the parsed values on the read side:

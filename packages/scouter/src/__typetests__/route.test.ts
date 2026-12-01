@@ -40,8 +40,6 @@ describe('withSafeQueryParams ↔ useSafeQueryParams', () => {
     const schema = z.object({ page: z.string().optional(), tags: z.array(z.string()).optional() })
     const route = createRoute('/users').withSafeQueryParams(schema)
 
-    // link()'s params carry the StringValuesRecord index signature (enforcement artifact),
-    // so identity differs — but values must flow both ways without casts
     type LinkQueryParams = NonNullable<Parameters<typeof route.link>[1]>
     type Hook = ReturnType<typeof useSafeQueryParams<typeof schema>>
     type ReadQueryParams = Hook['queryParams']
@@ -55,6 +53,15 @@ describe('withSafeQueryParams ↔ useSafeQueryParams', () => {
     expectTypeOf<LinkQueryParams['page']>().toEqualTypeOf<ReadQueryParams['page']>()
     expectTypeOf<LinkQueryParams['tags']>().toEqualTypeOf<ReadQueryParams['tags']>()
     expectTypeOf<LinkQueryParams['page']>().toEqualTypeOf<WriteQueryParams['page']>()
+  })
+
+  it('rejects unknown query param keys in link()', () => {
+    const route = createRoute('/users').withSafeQueryParams(z.object({ region: z.string().optional() }))
+
+    expectTypeOf(route.link(undefined, { region: 'fr-par' })).toEqualTypeOf<string>()
+    // the schema defines the accepted keys, like withQueryParams does for its type argument
+    // @ts-expect-error unknown query param key
+    route.link(undefined, { regionn: 'fr-par' })
   })
 
   it('transforms only change the hook side: link() keeps the string form', () => {
