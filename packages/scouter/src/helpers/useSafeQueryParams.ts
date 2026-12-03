@@ -3,6 +3,10 @@ import type { z } from 'zod'
 import { useHistory } from '../useHistory'
 import { useLocation } from '../useLocation'
 import { getSafeQueryParams } from './getSafeQueryParams'
+import type { StringValuesSchema } from './route'
+
+// oxlint-disable-next-line typescript-eslint/no-explicit-any
+type ZodObjectAny = z.ZodObject<any>
 
 type SetQueryParamsOptions = {
   keepExisting?: boolean
@@ -38,17 +42,17 @@ const safeStoreValue = ({
   }
 }
 
-// oxlint-disable-next-line typescript-eslint/no-explicit-any
-type UseSafeQueryParamsReturnType<T extends z.ZodObject<any>> = ReturnType<typeof getSafeQueryParams<T>> & {
+type UseSafeQueryParamsReturnType<T extends ZodObjectAny> = ReturnType<typeof getSafeQueryParams<T>> & {
   setQueryParams: (newParams: Partial<z.infer<T>>, options?: SetQueryParamsOptions) => void
 }
 
-// oxlint-disable-next-line typescript-eslint/no-explicit-any
-export const useSafeQueryParams = <T extends z.ZodObject<any>>({
+export const useSafeQueryParams = <T extends ZodObjectAny>({
   schema,
   treatKeysAsArray,
 }: {
-  schema: T
+  // same string-input enforcement as withSafeQueryParams: query params are strings,
+  // a schema that cannot validate them is wrong at compile time, not silently at runtime
+  schema: StringValuesSchema<T>
   /**
    * Query param keys that must always be treated as arrays, so a single value is returned as `[value]`.
    */
@@ -58,7 +62,12 @@ export const useSafeQueryParams = <T extends z.ZodObject<any>>({
   const { search } = useLocation()
 
   const safeQueryParamsRes = useMemo(
-    () => getSafeQueryParams({ schema, search, treatKeysAsArray }),
+    () =>
+      getSafeQueryParams({
+        schema,
+        search,
+        treatKeysAsArray,
+      }),
     [search, schema, treatKeysAsArray],
   )
 

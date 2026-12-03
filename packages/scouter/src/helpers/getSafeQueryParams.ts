@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 import { getQueryParamsFromSearchString } from './getQueryParamsFromSearchString'
+import type { StringValuesSchema } from './route'
 
 type SafeQueryParamError = { path: string; message: string }
 
@@ -12,13 +13,14 @@ export const getSafeQueryParams = <T extends z.ZodObject<any>>({
   treatKeysAsArray = [],
 }: {
   search: string
-  schema: T
+  schema: StringValuesSchema<T>
   /**
    * Query param keys that must always be treated as arrays, so a single value is returned as `[value]`.
    */
   treatKeysAsArray?: Extract<keyof z.infer<T>, string>[]
 }) => {
-  const partialSchema = schema.partial()
+  const typedSchema = schema as T
+  const partialSchema = typedSchema.partial()
 
   const searchParamsValues = getQueryParamsFromSearchString(search, { treatKeysAsArray })
   const zodParseRes = partialSchema.safeParse(searchParamsValues)

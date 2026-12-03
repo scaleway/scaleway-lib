@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from 'react'
 import type { z } from 'zod'
+import type { StringValuesSchema } from '../../helpers/route'
 import { useLocation, useParams, useSafeQueryParams } from '../../index'
 import type { Deferred } from './suspense'
 import { isResolved } from './suspense'
@@ -62,12 +63,13 @@ export const LocationSuspender = ({ deferred }: { deferred: Deferred }) => {
 }
 
 // Suspends and reports the safe query params when retried.
-export const QueryParamsSuspender = ({
+// oxlint-disable-next-line typescript-eslint/no-explicit-any
+export const QueryParamsSuspender = <T extends z.ZodObject<any>>({
   deferred,
   schema,
 }: {
   deferred: Deferred
-  schema: z.ZodObject<z.ZodRawShape>
+  schema: StringValuesSchema<T>
 }) => {
   const { queryParams } = useSafeQueryParams({ schema })
   const status = isResolved(deferred)

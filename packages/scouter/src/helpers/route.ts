@@ -1,4 +1,5 @@
 import type { RouteParams } from 'regexparam'
+import type { z } from 'zod'
 import { generatePath } from '../generatePath'
 
 export type QueryParamsBase = null | Record<string, string | string[] | undefined>
@@ -7,6 +8,8 @@ type LinkArgs<RoutePath extends string, QueryParams extends QueryParamsBase> = L
   RouteParams<RoutePath>,
   QueryParams
 >
+
+type QueryParamsSchemaBase = z.ZodObject<z.ZodRawShape> | undefined
 
 type NilIfEmpty<T> = keyof T extends never ? null | undefined : T
 
@@ -18,10 +21,27 @@ type LinkParamsTuple<Params, QueryParams> = QueryParams extends null
     ? [params?: NilIfEmpty<Params>, queryParams?: QueryParams, hash?: string]
     : [params: Params, queryParams?: QueryParams, hash?: string]
 
-export type RouteObj<Path extends string, QueryParams extends QueryParamsBase> = {
+export type StringValuesSchema<Schema extends z.ZodObject<z.ZodRawShape>> =
+  z.input<Schema> extends Record<string, string | string[] | undefined>
+    ? Schema
+    : { error: 'query params schemas must take string | string[] values as input' }
+
+export type RouteObj<
+  Path extends string,
+  QueryParams extends QueryParamsBase = null,
+  QueryParamsSchema extends QueryParamsSchemaBase | undefined = undefined,
+> = {
   withQueryParams: <NewQueryParams extends QueryParamsBase>() => RouteObj<Path, NewQueryParams>
 
+  withSafeQueryParams: <Schema extends z.ZodObject<z.ZodRawShape>>(
+    schema: z.input<Schema> extends Record<string, string | string[] | undefined>
+      ? Schema
+      : { error: 'query params schemas must take string | string[] values as input' },
+  ) => RouteObj<Path, z.infer<z.input<Schema>>, Schema>
+
   readonly path: Path
+
+  readonly schema: QueryParamsSchema
 
   link: (...args: LinkArgs<Path & string, QueryParams>) => string
 }
@@ -52,10 +72,12 @@ export function buildQueryString(params: string | Record<string, string | string
   return searchParams.toString()
 }
 
-function createRouteInternal<Path extends string, QueryParams extends QueryParamsBase = null>(
-  routePath: Path,
-): RouteObj<Path, QueryParams> {
-  const route: RouteObj<Path, QueryParams> = {
+function createRouteInternal<
+  Path extends string,
+  QueryParams extends QueryParamsBase = null,
+  QueryParamsSchema extends QueryParamsSchemaBase | undefined = undefined,
+>(routePath: Path): RouteObj<Path, QueryParams, QueryParamsSchema> {
+  const route: RouteObj<Path, QueryParams, QueryParamsSchema> = {
     link(...args: LinkArgs<Path & string, QueryParams>): string {
       const [params, queryParams, hash] = args
       // generatePath can fail if params are empty,
@@ -73,9 +95,18 @@ function createRouteInternal<Path extends string, QueryParams extends QueryParam
       }
     },
     path: routePath,
+    // undefined at creation: the schema is only attached by withSafeQueryParams
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    schema: undefined as QueryParamsSchema,
     withQueryParams() {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion, typescript/no-explicit-any typescript/no-unsafe-return
+      // type-only retyping, no runtime value attached
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion, typescript/no-explicit-any, typescript/no-unsafe-return
       return route as any
+    },
+    withSafeQueryParams(...args: unknown[]) {
+      const [schema] = args
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion, typescript/no-explicit-any, typescript/no-unsafe-return
+      return (schema === undefined || schema === null ? route : ({ ...route, schema } as const)) as any
     },
   }
 
