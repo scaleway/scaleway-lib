@@ -14,6 +14,7 @@ describe.todo('useStorage - Server side', () => {
   describe(useLocalStorage, () => {
     it('works', () => {
       const { result } = renderHook(() => useLocalStorage<string>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -31,6 +32,7 @@ describe.todo('useStorage - Server side', () => {
 
     it('works with initialValue', () => {
       const { result } = renderHook(() => useLocalStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('initial')
     })
   })
@@ -38,6 +40,7 @@ describe.todo('useStorage - Server side', () => {
   describe(useSessionStorage, () => {
     it('works', () => {
       const { result } = renderHook(() => useSessionStorage<string>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -57,6 +60,7 @@ describe.todo('useStorage - Server side', () => {
 
     it('works with initialValue', () => {
       const { result } = renderHook(() => useSessionStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('initial')
     })
   })

@@ -38,6 +38,7 @@ describe(useAbTestAttributes, () => {
       },
     } = renderHook(() => useAbTestAttributes())
     await setAttributesNow({ bar: 'foo' })
+
     expect(setAttributes).toHaveBeenCalledTimes(1)
     expect(setAttributes).toHaveBeenCalledWith({ bar: 'foo', foo: 'bar' })
   })

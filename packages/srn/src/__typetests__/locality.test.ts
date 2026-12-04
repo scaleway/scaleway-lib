@@ -132,6 +132,7 @@ describe('srn - stringifySRN accepts narrowed SRNs', () => {
       isResource: (_v: string): _v is ConsoleResource => _v.length > 0,
       isLocality: (_v: string): _v is ConsoleLocalityName => _v.length > 0,
     })
+
     // If the narrowed SRN is accepted, this line compiles.
     expect(stringifySRN(narrowed)).toBeDefined()
   })
@@ -170,6 +171,7 @@ describe('srn - parseSRN narrows at the call site', () => {
       isResource: (_v: string): _v is ConsoleResource => _v.length > 0,
       isLocality: (_v: string): _v is ConsoleLocalityName => _v.length > 0,
     }
+
     expectTypeOf(parseSRN('srn://block.scw.eu/zones/fr-par-1/snapshots/22222222', guards)).toEqualTypeOf<
       SRN<ConsoleProduct, ConsoleResource, ConsoleLocalityName>
     >()
@@ -188,11 +190,13 @@ describe('srn - safeParseSRN narrows at the call site', () => {
       isLocality: (_v: string): _v is ConsoleLocalityName => _v.length > 0,
     }
     const result = safeParseSRN('srn://block.scw.eu/zones/fr-par-1/snapshots/22222222', guards)
+
     expectTypeOf(result).toEqualTypeOf<SafeParseResult<ConsoleProduct, ConsoleResource, ConsoleLocalityName>>()
   })
 
   it('narrows data on the success branch when called with type args', () => {
     type Narrowed = SafeParseResult<ConsoleProduct, ConsoleResource, ConsoleLocalityName>
+
     expectTypeOf<Extract<Narrowed, { success: true }>['data']>().toEqualTypeOf<
       SRN<ConsoleProduct, ConsoleResource, ConsoleLocalityName>
     >()

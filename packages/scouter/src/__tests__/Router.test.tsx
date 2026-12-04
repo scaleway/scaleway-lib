@@ -58,6 +58,7 @@ test('provides location to children', () => {
   )
 
   assert.exists(location)
+
   expect(location.pathname).toBe('/test-location')
 })
 
@@ -80,6 +81,7 @@ test('updates when history changes', () => {
   )
 
   assert.exists(location)
+
   expect(location.pathname).toBe('/initial')
 
   act(() => {
@@ -106,6 +108,7 @@ test('provides match to children', () => {
   )
 
   assert.exists(match)
+
   expect(match).toBeDefined()
   expect(match.params).toStrictEqual({})
 })

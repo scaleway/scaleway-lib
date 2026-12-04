@@ -223,6 +223,7 @@ describe(useSafeQueryParams, () => {
 
     const searchParams = new URLSearchParams(history.location.search)
     const nameValues = searchParams.getAll('name')
+
     expect(nameValues).toStrictEqual(['jane'])
   })
 

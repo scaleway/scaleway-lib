@@ -6,6 +6,7 @@ describe('route helpers', () => {
   describe(createRoute, () => {
     it('creates route object', () => {
       const route = createRoute('/users')
+
       expect(route).toBeDefined()
       expect(route.path).toBeTypeOf('string')
       expect(route.link).toBeTypeOf('function')
@@ -14,60 +15,71 @@ describe('route helpers', () => {
 
     it('route.path returns path string', () => {
       const route = createRoute('/users/:id')
+
       expect(route.path).toBe('/users/:id')
     })
 
     it('route.link generates correct path without params', () => {
       const route = createRoute('/users')
+
       expect(route.link()).toBe('/users')
     })
 
     it('route.link with params', () => {
       const route = createRoute('/users/:id')
+
       expect(route.link({ id: '123' })).toBe('/users/123')
     })
 
     it('route.link with multiple params', () => {
       const route = createRoute('/users/:userId/posts/:postId')
+
       expect(route.link({ userId: '123', postId: '456' })).toBe('/users/123/posts/456')
     })
 
     it('route.link with queryParams', () => {
       const route = createRoute('/users').withQueryParams<{ filter?: string }>()
+
       expect(route.link(undefined, { filter: 'active' })).toBe('/users?filter=active')
     })
 
     it('route.link with hash', () => {
       const route = createRoute('/users')
+
       expect(route.link(undefined, undefined, 'section')).toBe('/users#section')
     })
 
     it('route.link with params and queryParams and hash', () => {
       const route = createRoute('/users/:id').withQueryParams<{ tab?: string }>()
+
       expect(route.link({ id: '123' }, { tab: 'profile' }, 'bio')).toBe('/users/123?tab=profile#bio')
     })
 
     it('route.link with array query params', () => {
       const route = createRoute('/users').withQueryParams<{ tags?: string[] }>()
       const result = route.link(undefined, { tags: ['admin', 'active'] })
+
       expect(result).toContain('tags=admin')
       expect(result).toContain('tags=active')
     })
 
     it('route.link handles null/undefined query param values', () => {
       const route = createRoute('/users').withQueryParams<{ filter?: string }>()
+
       expect(route.link(undefined, {})).toBe('/users')
       expect(route.link(undefined, { filter: undefined })).toBe('/users')
     })
 
     it('route.link with optional params', () => {
       const route = createRoute('/users/:id?')
+
       expect(route.link()).toBe('/users')
       expect(route.link({ id: '123' })).toBe('/users/123')
     })
 
     it('route.link return as is for missing params', () => {
       const route = createRoute('/users/:id')
+
       // oxlint-disable-next-line typescript/no-explicit-any
       expect(route.link(undefined as any)).toBe('/users/:id')
     })
@@ -75,6 +87,7 @@ describe('route helpers', () => {
     it('route.withQueryParams returns new route type', () => {
       const route = createRoute('/users')
       const routeWithQueryParams = route.withQueryParams<{ filter?: string }>()
+
       expect(routeWithQueryParams.path).toBe('/users')
       expect(routeWithQueryParams.link).toBeTypeOf('function')
     })
@@ -83,6 +96,7 @@ describe('route helpers', () => {
   describe(isRoute, () => {
     it('returns true for route objects', () => {
       const route = createRoute('/users')
+
       expect(isRoute(route)).toBe(true)
     })
 
@@ -100,6 +114,7 @@ describe('route helpers', () => {
         path: '/users',
         link: () => '/users',
       }
+
       expect(isRoute(fakeRoute)).toBe(true)
     })
   })
@@ -115,21 +130,25 @@ describe('route helpers', () => {
 
     it('with array values', () => {
       const result = buildQueryString({ tags: ['admin', 'user'] })
+
       expect(result).toBe('tags=admin&tags=user')
     })
 
     it('handles null/undefined values', () => {
       const result = buildQueryString({ foo: 'bar', baz: null, qux: undefined })
+
       expect(result).toBe('foo=bar')
     })
 
     it('handles empty string values', () => {
       const result = buildQueryString({ foo: '' })
+
       expect(result).toBe('foo=')
     })
 
     it('encodes special characters', () => {
       const result = buildQueryString({ q: 'hello world' })
+
       expect(result).toBe('q=hello+world')
     })
   })

@@ -23,6 +23,7 @@ describe('fuzzySearch', () => {
       expect(levenshteinDistance('test', '0')).toBe(4)
     })
   })
+
   describe('fuzzySearch', () => {
     it('with default distance (1)', () => {
       expect(isFuzzyMatch('test', 'test')).toBe(true)

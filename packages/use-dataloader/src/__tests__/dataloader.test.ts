@@ -1,3 +1,4 @@
+// oxlint-disable max-lines
 import { describe, expect, it, vi } from 'vitest'
 import { StatusEnum } from '../constants'
 import DataLoader from '../dataloader'
@@ -50,9 +51,13 @@ describe('dataloader class', () => {
       notifyChanges,
     })
     instance.removeObserver(() => undefined)
+
     expect(method).toHaveBeenCalledTimes(0)
+
     await instance.load()
+
     expect(method).toHaveBeenCalledTimes(1)
+
     instance.clearData()
   })
 
@@ -64,12 +69,14 @@ describe('dataloader class', () => {
       method,
       notifyChanges,
     })
+
     expect(method).toHaveBeenCalledTimes(0)
 
     // simulate multiple call in //
     await Promise.all([instance.load().catch(undefined), instance.load().catch(undefined), instance.load()])
 
     expect(method).toHaveBeenCalledTimes(1)
+
     instance.clearData()
   })
 
@@ -81,6 +88,7 @@ describe('dataloader class', () => {
       method,
       notifyChanges: notify,
     })
+
     expect(instance.getData()).toBeUndefined()
     expect(notify).toHaveBeenCalledTimes(0)
 
@@ -88,10 +96,13 @@ describe('dataloader class', () => {
     instance.load().catch(() => null)
 
     expect(method).toHaveBeenCalledTimes(1)
+
     instance.cancel()
+
     expect(notify).toHaveBeenCalledTimes(0)
 
     expect(instance.getData()).toBeUndefined()
+
     instance.clearData()
   })
 
@@ -103,11 +114,15 @@ describe('dataloader class', () => {
       method,
       notifyChanges: notify,
     })
+
     expect(notify).toHaveBeenCalledTimes(0)
+
     await instance.load()
+
     expect(method).toHaveBeenCalledTimes(1)
     expect(notify).toHaveBeenCalledTimes(1)
     expect(instance.getData()).toBe(true)
+
     instance.clearData()
   })
 
@@ -120,6 +135,7 @@ describe('dataloader class', () => {
       notifyChanges,
     })
     await instance.load()
+
     expect(method).toHaveBeenCalledTimes(1)
     expect(instance.getData()).toBeNull()
   })
@@ -134,6 +150,7 @@ describe('dataloader class', () => {
       notifyChanges,
     })
     await instance.load()
+
     expect(method).toHaveBeenCalledTimes(1)
     expect(instance.getData()).toBeUndefined()
   })
@@ -149,6 +166,7 @@ describe('dataloader class', () => {
       notifyChanges,
     })
     await instance.load().catch(onError)
+
     expect(notifyChanges).toHaveBeenCalledTimes(1)
     expect(onError).toHaveBeenCalledTimes(1)
   })
@@ -166,6 +184,7 @@ describe('dataloader class', () => {
     expect(notifyChanges).toHaveBeenCalledTimes(0)
 
     await instance.load().catch(undefined)
+
     expect(notifyChanges).toHaveBeenCalledTimes(1)
 
     instance.cancel()
@@ -191,7 +210,9 @@ describe('dataloader class', () => {
       expect(instance.status).toBe(StatusEnum.IDLE)
       expect(notifyChanges).toHaveBeenCalledTimes(1)
     })
+
     expect(onError).toHaveBeenCalledTimes(0)
+
     await vi.waitFor(async () => {
       await expect(res).resolves.toBeUndefined()
     })
@@ -337,6 +358,7 @@ describe('dataloader class', () => {
     expect(method).toHaveBeenCalledTimes(2)
     expect(instance.getData()).toBe('data')
     expect(instance.status).toBe(StatusEnum.SUCCESS)
+
     instance.clearData()
   })
 
@@ -367,6 +389,7 @@ describe('dataloader class', () => {
     await vi.waitFor(() => {
       expect(method).toHaveBeenCalledTimes(1)
     })
+
     // While in-flight, started was incremented by exactly 1
     expect(DataLoader.started).toBe(initialStarted + 1)
 
@@ -379,6 +402,7 @@ describe('dataloader class', () => {
 
     // started must return to the initial value — not below it (double decrement)
     expect(DataLoader.started).toBe(initialStarted)
+
     instance.clearData()
   })
 
@@ -394,12 +418,15 @@ describe('dataloader class', () => {
     const initialStarted = DataLoader.started
 
     await instance.load()
+
     // launch() try block decremented started back to initial
     expect(DataLoader.started).toBe(initialStarted)
 
     // Cancel after completion — must NOT decrement again
     instance.cancel()
+
     expect(DataLoader.started).toBe(initialStarted)
+
     instance.clearData()
   })
 
@@ -423,9 +450,12 @@ describe('dataloader class', () => {
     })
 
     instance.load().catch(() => null)
+
     expect(method).toHaveBeenCalledTimes(1)
+
     instance.cancel()
     instance.load().catch(() => null)
+
     expect(method).toHaveBeenCalledTimes(2)
     expect(instance.status).toBe(StatusEnum.LOADING)
 
@@ -433,7 +463,9 @@ describe('dataloader class', () => {
     await vi.waitFor(() => {
       expect(instance.getData()).toBe('fresh-data')
     })
+
     expect(instance.status).toBe(StatusEnum.SUCCESS)
+
     const notifyCountAfterFresh = notifyChanges.mock.calls.length
 
     // The cancelled launch settles last with stale data — must be ignored
@@ -446,6 +478,7 @@ describe('dataloader class', () => {
     expect(instance.data).toBe('fresh-data')
     expect(instance.status).toBe(StatusEnum.SUCCESS)
     expect(notifyChanges).toHaveBeenCalledTimes(notifyCountAfterFresh)
+
     instance.clearData()
   })
 
@@ -493,8 +526,10 @@ describe('dataloader class', () => {
     await vi.waitFor(() => {
       expect(instance.getData()).toBe('fresh-data')
     })
+
     expect(instance.isFirstLoading).toBe(false)
     expect(instance.status).toBe(StatusEnum.SUCCESS)
+
     instance.clearData()
   })
 })

@@ -41,9 +41,13 @@ const basePackage = {
 
 const getLastCallArgs = (): string[] => {
   const lastCall = mockedExecFileSync.mock.calls.at(-1)
+
   expect(lastCall).toBeDefined()
+
   const args = lastCall?.[1]
+
   expect(Array.isArray(args)).toBe(true)
+
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return (args as readonly unknown[]).map(v => (typeof v === 'string' ? v : String(v)))
 }
@@ -51,9 +55,13 @@ const getLastCallArgs = (): string[] => {
 const getSummaryFromLastCall = (): string => {
   const args = getLastCallArgs()
   const idx = args.indexOf('--summary')
+
   expect(idx).not.toBe(-1)
+
   const value = args[idx + 1]
+
   expect(value).toBeTypeOf('string')
+
   return value ?? ''
 }
 
@@ -133,13 +141,18 @@ describe(createTags, () => {
 
     expect(mockedExecSync).not.toHaveBeenCalled()
     expect(newTags).toStrictEqual([tag])
+
     const gitArgs = mockedExecFileSync.mock.calls.map(call => {
       expect(call[0]).toBe('git')
+
       const [, args] = call
+
       expect(Array.isArray(args)).toBe(true)
+
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       return args as readonly string[]
     })
+
     expect(gitArgs).toStrictEqual([
       ['rev-parse', '-q', '--verify', `refs/tags/${tag}`],
       ['ls-remote', '--tags', 'origin', `refs/tags/${tag}`],
@@ -162,13 +175,17 @@ describe(findWorkspaceRoot, () => {
 
 const lastExecOpts = (): { env?: Record<string, string | undefined> } | undefined => {
   const lastCall = mockedExecSync.mock.calls.at(-1)
+
   expect(lastCall).toBeDefined()
+
   return lastCall?.[1]
 }
 
 const userconfigFrom = (opts: { env?: Record<string, string | undefined> } | undefined): string => {
   const userconfig = opts?.env?.['NPM_CONFIG_USERCONFIG']
+
   expect(userconfig).toBeDefined()
+
   return userconfig ?? ''
 }
 
@@ -200,13 +217,16 @@ describe('publishPackages registry auth', () => {
 
     // (a) workspace .npmrc untouched
     expect(readFileSync(path.join(root, '.npmrc'), 'utf8')).toBe('registry=https://registry.npmjs.org/\n')
+
     // (b) auth line in a temp file outside the repo, passed via NPM_CONFIG_USERCONFIG
     const userconfig = userconfigFrom(lastExecOpts())
+
     expect(userconfig.startsWith(root)).toBe(false)
     expect(authContent).toBe(`//registry.npmjs.org/:_auth=${Buffer.from('deploy:s3cret').toString('base64')}\n`)
     // (c) temp file removed after publish
     expect(existsSync(userconfig)).toBe(false)
     expect(existsSync(path.dirname(userconfig))).toBe(false)
+
     rmSync(root, { recursive: true, force: true })
   })
 
@@ -223,6 +243,7 @@ describe('publishPackages registry auth', () => {
     }).toThrow('publish failed')
 
     expect(existsSync(userconfigFrom(lastExecOpts()))).toBe(false)
+
     rmSync(root, { recursive: true, force: true })
   })
 
@@ -235,13 +256,16 @@ describe('publishPackages registry auth', () => {
 
     expect(mockedExecSync).toHaveBeenCalledTimes(1)
     expect(lastExecOpts()?.env?.['NPM_CONFIG_USERCONFIG']).toBeUndefined()
+
     rmSync(root, { recursive: true, force: true })
   })
 
   it('does not publish when skipPublish is set', () => {
     const root = makeWorkspaceRoot()
     publishPackages(root, { skipPublish: true, provenance: false, registry: 'https://registry.npmjs.org' })
+
     expect(mockedExecSync).not.toHaveBeenCalled()
+
     rmSync(root, { recursive: true, force: true })
   })
 })

@@ -130,11 +130,13 @@ describe(formatUnit, () => {
         }
 
         runBatch()
+
         // guards against the patch not being in the call path at all
         expect(numberFormatConstructions).toBeGreaterThan(0)
         expect(localeConstructions).toBeGreaterThan(0)
 
         runBatch()
+
         // repeated inputs must never construct again, in either path
         expect(numberFormatConstructions).toBe(0)
         expect(localeConstructions).toBe(0)

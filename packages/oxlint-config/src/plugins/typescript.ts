@@ -142,6 +142,10 @@ export default defineConfig({
      */
     'typescript/no-for-in-array': 'error',
     /**
+     * @see https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-generated-empty-object-type
+     */
+    'typescript/no-generated-empty-object-type': 'error',
+    /**
      * @see https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-implied-eval
      */
     'typescript/no-implied-eval': 'error',
@@ -262,9 +266,17 @@ export default defineConfig({
      */
     'typescript/no-unsafe-call': 'error',
     /**
+     * @see https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-class-instance-assignment
+     */
+    'typescript/no-unsafe-class-instance-assignment': 'error',
+    /**
      * @see https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-declaration-merging
      */
     'typescript/no-unsafe-declaration-merging': 'error',
+    /**
+     * @see https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-enum-assignment
+     */
+    'typescript/no-unsafe-enum-assignment': 'error',
     /**
      * @see https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-unsafe-enum-comparison
      */

@@ -69,6 +69,7 @@ describe('refetchOnFocus', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(method).toHaveBeenCalledTimes(1)
 
     focusWindow()
@@ -86,14 +87,17 @@ describe('refetchOnFocus', () => {
     await waitFor(() => {
       expect(result.current.data).toBe('value-1')
     })
+
     expect(method).toHaveBeenCalledTimes(1)
 
     focusWindow()
 
     expect(method).toHaveBeenCalledTimes(2)
+
     await waitFor(() => {
       expect(result.current.data).toBe('value-2')
     })
+
     expect(result.current.isFetching).toBe(false)
     expect(result.current.isSuccess).toBe(true)
   })
@@ -193,14 +197,17 @@ describe('refetchOnReconnect', () => {
     await waitFor(() => {
       expect(result.current.data).toBe('value-1')
     })
+
     expect(method).toHaveBeenCalledTimes(1)
 
     goOnline()
 
     expect(method).toHaveBeenCalledTimes(2)
+
     await waitFor(() => {
       expect(result.current.data).toBe('value-2')
     })
+
     expect(result.current.isFetching).toBe(false)
   })
 
@@ -228,11 +235,13 @@ describe('refetchOnReconnect', () => {
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(method).toHaveBeenCalledTimes(1)
 
     goOnline()
 
     expect(method).toHaveBeenCalledTimes(2)
+
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
@@ -330,6 +339,7 @@ describe('refetch scoping', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(method).toHaveBeenCalledTimes(1)
 
     unmount()
@@ -370,16 +380,19 @@ describe('refetch scoping', () => {
     await waitFor(() => {
       expect(result.current.data).toBe('value-1')
     })
+
     expect(method).toHaveBeenCalledTimes(1)
 
     focusWindow()
     focusWindow()
 
     expect(method).toHaveBeenCalledTimes(2)
+
     await waitFor(() => {
       // a duplicated launch would produce value-3
       expect(result.current.data).toBe('value-2')
     })
+
     expect(result.current.isFetching).toBe(false)
   })
 
@@ -403,6 +416,7 @@ describe('refetch scoping', () => {
     await waitFor(() => {
       expect(resultOptOut.current.isSuccess).toBe(true)
     })
+
     expect(methodOptIn).toHaveBeenCalledTimes(1)
     expect(methodOptOut).toHaveBeenCalledTimes(1)
 
@@ -411,6 +425,7 @@ describe('refetch scoping', () => {
     // Only the opt-in request refetches
     expect(methodOptIn).toHaveBeenCalledTimes(2)
     expect(methodOptOut).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(resultOptIn.current.data).toBe('value-2')
     })

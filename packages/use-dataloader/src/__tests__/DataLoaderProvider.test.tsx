@@ -34,6 +34,7 @@ const wrapperWith2ConcurrentRequests = ({ children }: { children?: ReactNode }) 
 describe('dataLoaderProvider', () => {
   it('should render correctly', () => {
     render(<DataLoaderProvider>Test</DataLoaderProvider>)
+
     expect(screen.getByText('Test')).toBeDefined()
   })
 
@@ -42,6 +43,7 @@ describe('dataLoaderProvider', () => {
     const { result, rerender } = renderHook(useDataLoaderContext, {
       wrapper,
     })
+
     expect(result.current.getRequest(TEST_KEY)).toBeUndefined()
 
     result.current.addRequest(TEST_KEY, {
@@ -49,19 +51,25 @@ describe('dataLoaderProvider', () => {
     })
 
     expect(Object.values(result.current.getReloads())).toHaveLength(1)
+
     const testRequest = result.current.getRequest(TEST_KEY)
     testRequest.addObserver(rerender)
 
     expect(testRequest).toBeDefined()
     expect(testRequest.status).toBe(StatusEnum.IDLE)
+
     // oxlint-disable-next-line  @typescript-eslint/no-floating-promises
     testRequest.load().catch(undefined)
+
     expect(testRequest.status).toBe(StatusEnum.LOADING)
     expect(method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(testRequest.status).toBe(StatusEnum.SUCCESS)
     })
+
     expect(result.current.getCachedData(TEST_KEY)).toBe(true)
+
     // oxlint-disable-next-line  @typescript-eslint/no-floating-promises
     result.current.reload(TEST_KEY).catch(undefined)
     await waitFor(() => {
@@ -77,6 +85,7 @@ describe('dataLoaderProvider', () => {
     const { result } = renderHook(useDataLoaderContext, {
       wrapper: wrapperWithCacheKey,
     })
+
     expect(result.current.getRequest(TEST_KEY)).toBeUndefined()
 
     result.current.addRequest(TEST_KEY, {
@@ -84,17 +93,21 @@ describe('dataLoaderProvider', () => {
     })
 
     const testRequest = result.current.getRequest(TEST_KEY)
+
     expect(Object.values(result.current.getReloads())).toHaveLength(1)
     expect(testRequest).toBeDefined()
     expect(testRequest.status).toBe(StatusEnum.IDLE)
+
     // oxlint-disable-next-line  @typescript-eslint/no-floating-promises
     testRequest.load().catch(undefined)
     await waitFor(() => {
       expect(testRequest.status).toBe(StatusEnum.SUCCESS)
     })
+
     expect(method).toHaveBeenCalledTimes(1)
     expect(testRequest.data).toBe(true)
     expect(result.current.getCachedData(TEST_KEY)).toBe(true)
+
     // oxlint-disable-next-line  @typescript-eslint/no-floating-promises
     result.current.reload(TEST_KEY).catch(undefined)
     await waitFor(() => {
@@ -114,28 +127,45 @@ describe('dataLoaderProvider', () => {
       method,
     })
     await request.load()
+
     expect(method).toHaveBeenCalledTimes(1)
     expect(result.current.getRequest(TEST_KEY).status).toBe(StatusEnum.SUCCESS)
+
     const reloads = result.current.getReloads()
+
     expect(reloads).toHaveProperty(TEST_KEY)
+
     const testReload = result.current.getReloads(TEST_KEY)
+
     expect(testReload).toBeDefined()
     expect(testReload).toBeDefined()
+
     assert.exists(testReload)
+
     await expect(testReload()).resolves.toBeNull()
     expect(result.current.getCachedData(TEST_KEY)).toBeNull()
     expect(result.current.getCachedData()).toStrictEqual({ test: null })
     expect(result.current.getRequest(TEST_KEY)).toBeDefined()
+
     const unknownReload = result.current.getReloads('unknown')
+
     expect(unknownReload).toBeUndefined()
+
     await reloads['test']?.()
+
     expect(method).toHaveBeenCalledTimes(3)
+
     await result.current.reloadAll()
+
     expect(method).toHaveBeenCalledTimes(4)
+
     result.current.clearCachedData(TEST_KEY)
     result.current.clearCachedData('unknown')
+
     expect(result.current.getCachedData(TEST_KEY)).toBeUndefined()
+
     result.current.clearAllCachedData()
+
     expect(result.current.getCachedData()).toStrictEqual({ test: undefined })
   })
 
@@ -174,6 +204,7 @@ describe('dataLoaderProvider', () => {
     }
 
     expect(method).toHaveBeenCalledTimes(2)
+
     await waitFor(() => {
       expect(method).toHaveBeenCalledTimes(4)
     })
@@ -201,6 +232,7 @@ describe('dataLoaderProvider', () => {
     })
 
     await result.current.reloadGroup(TEST_KEY)
+
     expect(method1).toHaveBeenCalledTimes(1)
     expect(method2).toHaveBeenCalledTimes(1)
     expect(method3).not.toHaveBeenCalledTimes(1)
@@ -210,6 +242,7 @@ describe('dataLoaderProvider', () => {
     method3.mockClear()
 
     await result.current.reloadGroup('other')
+
     expect(method1).not.toHaveBeenCalledTimes(1)
     expect(method2).not.toHaveBeenCalledTimes(1)
     expect(method3).toHaveBeenCalledTimes(1)
@@ -219,6 +252,7 @@ describe('dataLoaderProvider', () => {
     method3.mockClear()
 
     await result.current.reloadAll()
+
     expect(method1).toHaveBeenCalledTimes(1)
     expect(method2).toHaveBeenCalledTimes(1)
     expect(method3).toHaveBeenCalledTimes(1)
@@ -245,6 +279,7 @@ describe('dataLoaderProvider', () => {
     request1.addObserver(() => undefined)
 
     await result.current.reloadAllActive()
+
     expect(method1).toHaveBeenCalledTimes(1)
     expect(method2).not.toHaveBeenCalledTimes(1)
     expect(method3).not.toHaveBeenCalledTimes(1)
@@ -272,6 +307,7 @@ describe('dataLoaderProvider', () => {
     request3.addObserver(() => undefined)
 
     await result.current.reloadGroupActive(TEST_KEY)
+
     expect(method1).toHaveBeenCalledTimes(1)
     expect(method2).not.toHaveBeenCalledTimes(1)
     expect(method3).not.toHaveBeenCalledTimes(1)
@@ -281,6 +317,7 @@ describe('dataLoaderProvider', () => {
     method3.mockClear()
 
     await result.current.reloadGroupActive('other')
+
     expect(method1).not.toHaveBeenCalledTimes(1)
     expect(method2).not.toHaveBeenCalledTimes(1)
     expect(method3).toHaveBeenCalledTimes(1)

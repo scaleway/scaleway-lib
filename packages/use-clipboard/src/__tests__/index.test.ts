@@ -65,6 +65,7 @@ describe('hooks - useClipboard', () => {
     await act(async () => {
       await result.current[1]()
     })
+
     expect(result.current[0]).toBe(true)
 
     expect(writeTextSpy).toHaveBeenCalledWith('test text')
@@ -163,6 +164,7 @@ describe('hooks - useClipboard', () => {
     await act(async () => {
       await result.current[1]()
     })
+
     expect(writeTextSpy).toHaveBeenCalledWith('initial text')
 
     rerender({ text: 'updated text' })
@@ -170,6 +172,7 @@ describe('hooks - useClipboard', () => {
     await act(async () => {
       await result.current[1]()
     })
+
     expect(writeTextSpy).toHaveBeenCalledWith('updated text')
   })
 })

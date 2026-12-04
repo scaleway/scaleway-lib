@@ -5,6 +5,7 @@ import { useRandomName } from '..'
 describe(useRandomName, () => {
   it('useRandomName should not be undefined', () => {
     const { result } = renderHook(() => useRandomName())
+
     expect(result.current).toBeDefined()
   })
 })

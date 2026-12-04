@@ -68,13 +68,16 @@ describe(useDataLoader, () => {
       initialProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
     expect(result.current.previousData).toBeUndefined()
     expect(initialProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
     expect(result.current.data).toBe(true)
     expect(result.current.isLoading).toBe(false)
@@ -93,12 +96,15 @@ describe(useDataLoader, () => {
       initialProps: initProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
     expect(result.current.previousData).toBeUndefined()
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
     expect(result.current.data).toBe(true)
     expect(result.current.isLoading).toBe(false)
@@ -126,20 +132,27 @@ describe(useDataLoader, () => {
       initialProps: testProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(false)
     expect(method).toHaveBeenCalledTimes(0)
+
     testProps.config.enabled = true
     rerender({ ...testProps })
     await waitFor(() => {
       expect(result.current.isLoading).toBe(true)
     })
+
     expect(result.current.data).toBeUndefined()
+
     resolveIt = true
+
     expect(method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.isLoading).toBe(false)
     expect(result.current.previousData).toBeUndefined()
     expect(result.current.data).toBe(true)
@@ -156,11 +169,14 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isLoading).toBe(false)
   })
@@ -179,11 +195,14 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBeNull()
     expect(result.current.isLoading).toBe(false)
   })
@@ -212,12 +231,16 @@ describe(useDataLoader, () => {
 
     expect(result.current[0]?.data).toBeUndefined()
     expect(result.current[0]?.isLoading).toBe(true)
+
     resolveIt = true
+
     expect(result.current[1]?.data).toBeUndefined()
     expect(result.current[1]?.isIdle).toBe(true)
+
     await waitFor(() => {
       expect(result.current[0]?.isSuccess).toBe(true)
     })
+
     expect(result.current[0]?.data).toBe(true)
 
     resolveIt = false
@@ -225,12 +248,15 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current[1]?.isLoading).toBe(true)
     })
+
     expect(result.current[1]?.data).toBeUndefined()
+
     resolveIt = true
 
     await waitFor(() => {
       expect(result.current[1]?.isSuccess).toBe(true)
     })
+
     expect(result.current[1]?.data).toBe(true)
   })
 
@@ -242,22 +268,29 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isLoading).toBe(false)
+
     result.current.reload().catch(() => null)
     result.current.reload().catch(() => null)
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isLoading).toBe(false)
@@ -277,20 +310,25 @@ describe(useDataLoader, () => {
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isLoading).toBe(false)
     expect(result.current.data).toBe(true)
 
     propsToPass.key = 'key-2'
     rerender()
+
     expect(result.current.isLoading).toBe(true)
     expect(result.current.data).toBeUndefined()
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isLoading).toBe(false)
@@ -326,29 +364,36 @@ describe(useDataLoader, () => {
       initialProps: pollingProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isPolling).toBe(true)
     expect(result.current.isFetching).toBe(true)
     expect(pollingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isPolling).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(pollingProps.method).toHaveBeenCalledTimes(2)
     expect(result.current.isPolling).toBe(true)
 
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isPolling).toBe(true)
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isFetching).toBe(false)
+
     rerender({
       ...pollingProps,
       config: {
@@ -356,10 +401,12 @@ describe(useDataLoader, () => {
       },
       method: method2,
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isPolling).toBe(true)
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isFetching).toBe(false)
+
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
       expect(result.current.isSuccess).toBe(false)
@@ -367,6 +414,7 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(method2).toHaveBeenCalledTimes(1)
     expect(result.current.isSuccess).toBe(true)
     expect(result.current.isFetching).toBe(false)
@@ -383,12 +431,15 @@ describe(useDataLoader, () => {
       expect(result.current.isFetching).toBe(true)
       expect(result.current.isSuccess).toBe(false)
     })
+
     expect(result.current.data).toBe(2)
     expect(result.current.isPolling).toBe(true)
     expect(method2).toHaveBeenCalledTimes(2)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.isPolling).toBe(true)
     expect(result.current.isLoading).toBe(false)
     expect(result.current.data).toBe(2)
@@ -415,13 +466,16 @@ describe(useDataLoader, () => {
       initialProps: pollingProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isPolling).toBe(false)
     expect(result.current.isLoading).toBe(true)
     expect(pollingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isSuccess).toBe(true)
   })
@@ -447,13 +501,16 @@ describe(useDataLoader, () => {
       initialProps: pollingProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isPolling).toBe(true)
     expect(result.current.isLoading).toBe(true)
     expect(pollingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isSuccess).toBe(true)
   })
@@ -479,13 +536,16 @@ describe(useDataLoader, () => {
       initialProps: pollingProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isPolling).toBe(false)
     expect(result.current.isLoading).toBe(true)
     expect(pollingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isSuccess).toBe(true)
   })
@@ -511,13 +571,16 @@ describe(useDataLoader, () => {
       initialProps: pollingProps,
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isPolling).toBe(true)
     expect(result.current.isLoading).toBe(true)
     expect(pollingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.isPolling).toBe(false)
     expect(result.current.isSuccess).toBe(true)
@@ -541,17 +604,22 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isIdle).toBe(true)
+
     result.current.reload().catch(() => null)
     await waitFor(() => {
       expect(result.current.isLoading).toBe(true)
     })
+
     expect(result.current.data).toBeUndefined()
+
     resolveIt = true
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
   })
 
@@ -567,11 +635,14 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(onSuccess).toHaveBeenCalledTimes(1)
   })
@@ -596,11 +667,14 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(result.current.error).toBe(error)
     expect(result.current.data).toBeUndefined()
 
@@ -630,11 +704,14 @@ describe(useDataLoader, () => {
       },
       wrapper: wrapperWithOnError(onErrorProvider),
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.error).toBe(error)
 
@@ -666,9 +743,11 @@ describe(useDataLoader, () => {
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.error).toBe(error)
     expect(result.current.isError).toBe(true)
@@ -696,11 +775,14 @@ describe(useDataLoader, () => {
       },
       wrapper,
     })
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(result.current.error).toBe(error)
     expect(result.current.isError).toBe(true)
     expect(result.current.data).toBeUndefined()
@@ -712,6 +794,7 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toBe(true)
     expect(result.current.error).toBeUndefined()
     expect(result.current.isError).toBe(false)
@@ -750,25 +833,30 @@ describe(useDataLoader, () => {
     expect(result.current[1]?.isIdle).toBe(false)
     expect(result.current[1]?.isSuccess).toBe(false)
     expect(result.current[1]?.isLoading).toBe(true)
+
     await waitFor(() => {
       expect(result.current[0]?.isSuccess).toBe(true)
     })
+
     expect(result.current[0]?.data).toBe(true)
 
     result.current[1]?.reload().catch(() => null)
     await waitFor(() => {
       expect(result.current[1]?.isFetching).toBe(true)
     })
+
     expect(result.current[1]?.data).toBe(true)
 
     await waitFor(() => {
       expect(result.current[1]?.isSuccess).toBe(true)
     })
+
     expect(result.current[1]?.isSuccess).toBe(true)
 
     await waitFor(() => {
       expect(result.current[2]?.isSuccess).toBe(true)
     })
+
     expect(result.current[2]?.data).toBe(true)
     expect(fakePromise).toHaveBeenCalledTimes(4)
   })
@@ -797,9 +885,11 @@ describe(useDataLoader, () => {
     expect(result.current[0].data).toBeUndefined()
     expect(result.current[0].isLoading).toBe(true)
     expect(Object.values(result.current[1].getReloads())).toHaveLength(1)
+
     await waitFor(() => {
       expect(result.current[0].isSuccess).toBe(true)
     })
+
     expect(result.current[0].data).toBe(true)
     expect(mockedFn).toHaveBeenCalledTimes(1)
 
@@ -807,12 +897,14 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current[0].isFetching).toBe(true)
     })
+
     expect(result.current[0].data).toBe(true)
     expect(Object.values(result.current[1].getReloads())).toHaveLength(1)
 
     await waitFor(() => {
       expect(result.current[0].isSuccess).toBe(true)
     })
+
     expect(mockedFn).toHaveBeenCalledTimes(2)
   })
 
@@ -839,15 +931,18 @@ describe(useDataLoader, () => {
         wrapper,
       },
     )
+
     expect(result.current[0]?.data).toBeUndefined()
     expect(result.current[0]?.isLoading).toBe(true)
     expect(result.current[0]?.previousData).toBeUndefined()
     expect(testingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current[0]?.isSuccess).toBe(true)
     })
     testingProps.config2.enabled = true
     rerender(testingProps)
+
     expect(testingProps.method).toHaveBeenCalledTimes(1)
     expect(result.current[0]?.data).toBe(true)
     expect(result.current[1]?.data).toBe(true)
@@ -887,10 +982,12 @@ describe(useDataLoader, () => {
         wrapper,
       },
     )
+
     expect(result.current[0]?.data).toBeUndefined()
     expect(result.current[0]?.isLoading).toBe(true)
     expect(result.current[0]?.previousData).toBeUndefined()
     expect(testingProps.method).toHaveBeenCalledTimes(1)
+
     await waitFor(() => {
       expect(result.current[0]?.isSuccess).toBe(true)
     })
@@ -902,11 +999,13 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current[1]?.isFetching).toBe(true)
     })
+
     expect(testingProps.method).toHaveBeenCalledTimes(2)
     expect(result.current[0]?.data).toBe(true)
     expect(result.current[0]?.previousData).toBeUndefined()
     expect(result.current[1]?.data).toBe(true)
     expect(result.current[1]?.previousData).toBeUndefined()
+
     await waitFor(() => {
       expect(result.current[0]?.isSuccess).toBe(true)
     })
@@ -956,6 +1055,7 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(result.current.isLoading).toBe(false)
     expect(result.current.data).toStrictEqual({ id: 1, name: 'test' }) // Still have cached data
 
@@ -994,6 +1094,7 @@ describe(useDataLoader, () => {
     await waitFor(() => {
       expect(result.current.isLoading).toBe(true)
     })
+
     expect(signalRef.current).toBeDefined()
     expect(signalRef.current?.aborted).toBe(false)
 
@@ -1060,6 +1161,7 @@ describe('useDataLoader in StrictMode', () => {
     await waitFor(() => {
       expect(method).toHaveBeenCalledTimes(2)
     })
+
     expect(launches[0]?.signal?.aborted).toBe(true)
 
     // The fresh launch resolves first
@@ -1069,6 +1171,7 @@ describe('useDataLoader in StrictMode', () => {
     await waitFor(() => {
       expect(last.current?.isSuccess).toBe(true)
     })
+
     expect(last.current?.data).toBe('fresh-data')
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
@@ -1079,6 +1182,7 @@ describe('useDataLoader in StrictMode', () => {
     await waitFor(() => {
       expect(onSuccess).toHaveBeenCalledTimes(1)
     })
+
     expect(last.current?.data).toBe('fresh-data')
   })
 
@@ -1107,6 +1211,7 @@ describe('useDataLoader in StrictMode', () => {
     await waitFor(() => {
       expect(method).toHaveBeenCalledTimes(2)
     })
+
     expect(launches[0]?.signal?.aborted).toBe(true)
 
     // Let the aborted first launch settle: its AbortError must not reach onError
@@ -1124,6 +1229,7 @@ describe('useDataLoader in StrictMode', () => {
     await waitFor(() => {
       expect(last.current?.isSuccess).toBe(true)
     })
+
     expect(onError).not.toHaveBeenCalled()
   })
 })

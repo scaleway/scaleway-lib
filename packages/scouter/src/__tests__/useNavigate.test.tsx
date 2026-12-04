@@ -44,6 +44,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.pathname).toBe('/target')
   })
 
@@ -74,6 +75,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.pathname).toBe('/target')
     expect(location.search).toBe('?foo=bar')
   })
@@ -130,6 +132,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.state).toStrictEqual({ from: 'home' })
   })
 
@@ -160,6 +163,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.hash).toBe('#section')
   })
 
@@ -190,6 +194,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.pathname).toBe('/target')
   })
 
@@ -220,6 +225,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.pathname).toBe('/target')
   })
 
@@ -250,6 +256,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.state).toStrictEqual({ key: 'value' })
   })
 
@@ -280,6 +287,7 @@ describe(useNavigate, () => {
     })
 
     assert.exists(location)
+
     expect(location.pathname).toBe('/target')
     expect(location.state).toStrictEqual({ replaced: true })
   })

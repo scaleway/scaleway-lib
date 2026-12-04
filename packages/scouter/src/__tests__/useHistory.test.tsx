@@ -32,7 +32,9 @@ test('returns history object from context', () => {
   })
 
   expect(result.current).toBeDefined()
+
   assert.exists(result.current)
+
   // oxlint-disable typescript/unbound-method
   expect(result.current.push).toBeTypeOf('function')
   expect(result.current.replace).toBeTypeOf('function')

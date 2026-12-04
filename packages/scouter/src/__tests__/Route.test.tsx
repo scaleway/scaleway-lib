@@ -271,6 +271,7 @@ describe('the `render` prop', () => {
     )
 
     assert.exists(props)
+
     expect(Object.keys(props)).toStrictEqual(['match', 'location', 'history'])
   })
 })

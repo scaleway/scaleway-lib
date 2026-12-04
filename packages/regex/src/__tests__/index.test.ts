@@ -497,6 +497,7 @@ describe('@regex', () => {
       expect(alphanumDots.test(string)).toBe(expected)
     })
   })
+
   describe('regex alphaUpperUnderscore', () => {
     it.each([
       [alphanumDashText, false],
@@ -717,6 +718,7 @@ describe('@regex', () => {
       expect(backupKey.test(string)).toBe(expected)
     })
   })
+
   describe('regex basicDomain', () => {
     it.each([
       [asciiLetters, false],
@@ -749,6 +751,7 @@ describe('@regex', () => {
       expect(basicDomain.test(string)).toBe(expected)
     })
   })
+
   describe('regex uppercaseBasicDomain', () => {
     it.each([
       [asciiLetters, false],
@@ -1181,6 +1184,7 @@ describe('@regex', () => {
       expect(hexadecimal.test(string)).toBe(expected)
     })
   })
+
   describe('regex s3BucketName', () => {
     it.each([
       [asciiLetters, false],

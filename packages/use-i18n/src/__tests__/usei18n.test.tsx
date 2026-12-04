@@ -117,21 +117,25 @@ describe('i18n hook', () => {
 
   it('useTranslation should not be defined without I18nProvider', () => {
     expect.hasAssertions()
+
     const spy = vi.spyOn(console, 'error')
     spy.mockReturnValue(undefined)
 
     expect(() => renderHook(() => useTranslation(['test']))).toThrow(
       new Error('useTranslation must be used within a I18nProvider'),
     )
+
     spy.mockRestore()
   })
 
   it('useI18n should not be defined without I18nProvider', () => {
     expect.hasAssertions()
+
     const spy = vi.spyOn(console, 'error')
     spy.mockReturnValue(undefined)
 
     expect(() => renderHook(() => useI18n())).toThrow(new Error('useI18n must be used within a I18nProvider'))
+
     spy.mockRestore()
   })
 
@@ -139,6 +143,7 @@ describe('i18n hook', () => {
     const { result } = renderHook(() => useTranslation<Locale, Locales>(['test']), {
       wrapper: wrapper({ defaultLocale: 'en' }),
     })
+
     // first render there is no load
     expect(result.current.t('title')).toBe('')
 
@@ -245,6 +250,7 @@ describe('i18n hook', () => {
 
   it('should support a namespace containing a comma', async () => {
     expect.hasAssertions()
+
     const mockLoad = vi.fn<LoadTranslationsFn<Locales>>().mockResolvedValue({
       default: { title: 'Comma Namespace Title' },
     })
@@ -259,11 +265,13 @@ describe('i18n hook', () => {
     await vi.waitFor(() => {
       expect(result.current.isLoaded).toBe(true)
     })
+
     expect(mockLoad).toHaveBeenCalledWith({ locale: 'en', namespace: 'common,errors' })
   })
 
   it('should set current locale from defaultLocale', async () => {
     expect.hasAssertions()
+
     const { result } = renderHook(() => useI18n(), {
       wrapper: wrapper({
         defaultLocale: 'fr',
@@ -283,6 +291,7 @@ describe('i18n hook', () => {
 
     await vi.waitFor(() => {
       const resourceText = 'My resource'
+
       expect(
         result.current.t('with.identifier', {
           identifier: <b key="1">{resourceText}</b>,
@@ -517,7 +526,9 @@ describe('i18n hook', () => {
       act(() => {
         result.current.switchLocale('fr')
       })
+
       expect(result.current.currentLocale).toBe('fr')
+
       localStorageMock.mockRestore()
     })
 
@@ -540,7 +551,9 @@ describe('i18n hook', () => {
       await vi.waitFor(() => {
         expect(result.current.currentLocale).toBe('en')
       })
+
       expect(() => result.current.formatNumber(1000)).not.toThrow()
+
       localStorageMock.mockRestore()
     })
   })
@@ -552,6 +565,7 @@ describe('i18n hook', () => {
         isLocaleSupported: isDefaultLocalesSupported,
       }),
     })
+
     expect(result.current.currentLocale).toBe('en')
     expect(localStorage.getItem(LOCALE_ITEM_STORAGE)).toBe('en')
 
@@ -562,6 +576,7 @@ describe('i18n hook', () => {
     await vi.waitFor(() => {
       expect(result.current.currentLocale).toBe('fr')
     })
+
     expect(localStorage.getItem(LOCALE_ITEM_STORAGE)).toBe('fr')
 
     act(() => {
@@ -571,6 +586,7 @@ describe('i18n hook', () => {
     await vi.waitFor(() => {
       expect(result.current.currentLocale).toBe('es')
     })
+
     expect(localStorage.getItem(LOCALE_ITEM_STORAGE)).toBe('es')
 
     act(() => {
@@ -583,6 +599,7 @@ describe('i18n hook', () => {
     await vi.waitFor(() => {
       expect(result.current.currentLocale).toBe('es')
     })
+
     expect(localStorage.getItem(LOCALE_ITEM_STORAGE)).toBe('es')
   })
 
@@ -703,6 +720,7 @@ describe('i18n hook', () => {
     })
 
     const newVariable = 'newVariable'
+
     expect(result.current.t('translate.error', { newVariable: 'newVariable' })).toBe(
       `On translate sync issue with variable between locales ${newVariable}`,
     )
@@ -710,6 +728,7 @@ describe('i18n hook', () => {
     expect(mockOnTranslateError).toHaveBeenCalledTimes(1)
 
     const onTranslateErrorCall = mockOnTranslateError.mock.calls[0]?.[0]
+
     expect(onTranslateErrorCall?.currentLocale).toBe('fr')
     expect(onTranslateErrorCall?.defaultLocale).toBe('en')
     expect(onTranslateErrorCall?.key).toBe('translate.error')
@@ -719,6 +738,7 @@ describe('i18n hook', () => {
     expect(onTranslateErrorCall?.error).toBeInstanceOf(MissingValueError)
 
     const oldFrenchVariable = 'cette variable fonctionne'
+
     expect(
       result.current.t('translate.error', {
         // @ts-expect-error this variable doesn't exist in english anymore but still in french locales
@@ -729,6 +749,7 @@ describe('i18n hook', () => {
 
   it('should not crash when the fallback key is also missing in the default locale', async () => {
     expect.hasAssertions()
+
     const mockOnTranslateError = vi.fn<NonNullable<OnTranslateError>>()
     const { result } = renderHook(() => useI18n<{ broken: 'Broken {missing}' }, Locales>(), {
       wrapper: wrapper({
@@ -758,6 +779,7 @@ describe('i18n hook', () => {
 
   it('should report the fallback failure and return empty string when the default locale message is also broken', async () => {
     expect.hasAssertions()
+
     const mockOnTranslateError = vi.fn<NonNullable<OnTranslateError>>()
     const { result } = renderHook(() => useI18n<{ broken: 'Broken {missing}' }, Locales>(), {
       wrapper: wrapper({
@@ -794,10 +816,12 @@ describe('i18n hook', () => {
     })
     await vi.waitFor(() => {
       const identiqueTranslate = result.current.namespaceTranslation('tests')
+
       expect(identiqueTranslate('test.namespaces')).toStrictEqual(result.current.t('tests.test.namespaces'))
     })
 
     const translate = result.current.namespaceTranslation('tests.test')
+
     expect(translate('namespaces')).toBe('test')
   })
 
@@ -807,6 +831,7 @@ describe('i18n hook', () => {
         defaultLocale: 'en',
       }),
     })
+
     expect(result.current.formatNumber(2)).toBe('2')
     expect(
       result.current.formatNumber(2, {
@@ -1061,6 +1086,7 @@ describe('i18n hook', () => {
     expect(() => result.current.relativeTimeStrict(date, { unit: 'quarter', noSuffix: true })).toThrow(
       "noSuffix is not supported with the 'quarter' unit",
     )
+
     act(() => {
       result.current.switchLocale('fr')
     })
@@ -1077,6 +1103,7 @@ describe('i18n hook', () => {
     })
 
     expect(result.current.formatUnit(12, { short: false, unit: 'byte' })).toBe('12 bytes')
+
     act(() => {
       result.current.switchLocale('fr')
     })
@@ -1095,6 +1122,7 @@ describe('i18n hook', () => {
 
     expect(result.current.formatDate(new Date(2020, 1, 13, 16, 28), 'numericHour')).toBe('2020-02-13 4:28 PM')
     expect(result.current.formatDate('not a valid date')).toBe('')
+
     act(() => {
       result.current.switchLocale('fr')
     })
@@ -1107,6 +1135,7 @@ describe('i18n hook', () => {
   describe('onLoadTranslationError', () => {
     it('should call onLoadTranslationError when loading translation fails for current locale', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi.fn<LoadTranslationsFn<Locales>>().mockRejectedValue(new Error('Network error'))
 
@@ -1127,6 +1156,7 @@ describe('i18n hook', () => {
 
     it('should call onLoadTranslationError when loading translation fails for default locale', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()
@@ -1154,6 +1184,7 @@ describe('i18n hook', () => {
 
     it('should continue loading current locale even if default locale fails', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()
@@ -1177,6 +1208,7 @@ describe('i18n hook', () => {
 
     it('should not call onLoadTranslationError when translations load successfully', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
 
       const { result } = renderHook(() => useTranslation<Locale, Locales>(['test']), {
@@ -1194,6 +1226,7 @@ describe('i18n hook', () => {
 
     it('should call onLoadTranslationError for each namespace that fails', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()
@@ -1214,6 +1247,7 @@ describe('i18n hook', () => {
 
     it('should handle errors when switching locale fails', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()
@@ -1246,6 +1280,7 @@ describe('i18n hook', () => {
   describe('loadTranslations result key', () => {
     it('should use defaultLocale variable value as key, not literal "defaultLocale" string', async () => {
       expect.hasAssertions()
+
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()
         .mockImplementation(mockLoadByLocale({ title: 'English Title' }, { title: 'French Title' }))
@@ -1268,6 +1303,7 @@ describe('i18n hook', () => {
 
     it('should not crash when load returns empty translations for default locale', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()
@@ -1288,6 +1324,7 @@ describe('i18n hook', () => {
 
     it('should not crash when load returns empty translations for current locale', async () => {
       expect.hasAssertions()
+
       const mockOnLoadTranslationError = vi.fn<OnLoadTranslationError>()
       const mockLoad = vi
         .fn<LoadTranslationsFn<Locales>>()

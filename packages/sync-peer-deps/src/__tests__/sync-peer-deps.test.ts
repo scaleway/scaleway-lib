@@ -51,6 +51,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('18.x || 19.x')
   })
@@ -64,6 +65,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('>=16.8')
   })
@@ -77,6 +79,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(1)
     expect(peer).toBe('^19.4.0')
   })
@@ -90,6 +93,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('^19.3.0')
   })
@@ -103,6 +107,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('^19.3.0')
   })
@@ -115,6 +120,7 @@ describe('sync-peer-deps', () => {
     tmpFiles.push(file)
 
     const changes = await processPackageJson(file)
+
     expect(changes).toBe(0)
   })
 
@@ -127,6 +133,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('*')
   })
@@ -140,6 +147,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(1)
     expect(peer).toBe('~19.4.0')
   })
@@ -153,6 +161,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(1)
     expect(peer).toBe('19.4.0')
   })
@@ -166,6 +175,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('^19.3.0')
   })
@@ -179,6 +189,7 @@ describe('sync-peer-deps', () => {
 
     const changes = await processPackageJson(file)
     const peer = await readPeer(file, 'react')
+
     expect(changes).toBe(0)
     expect(peer).toBe('^19.3.0')
   })
@@ -193,6 +204,7 @@ describe('sync-peer-deps', () => {
     const changes = await processPackageJson(file)
     const reactPeer = await readPeer(file, 'react')
     const reactDomPeer = await readPeer(file, 'react-dom')
+
     expect(changes).toBe(1)
     expect(reactPeer).toBe('18.x || 19.x')
     expect(reactDomPeer).toBe('^19.4.0')
@@ -206,6 +218,7 @@ describe('sync-peer-deps', () => {
     tmpFiles.push(file)
 
     const changes = await processPackageJson(file)
+
     expect(changes).toBe(0)
   })
 
@@ -225,6 +238,7 @@ describe('sync-peer-deps', () => {
 
     await processPackageJson(file)
     const raw = await readFile(file, 'utf8')
+
     expect(raw).toContain('    "react"')
   })
 })

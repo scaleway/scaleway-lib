@@ -76,6 +76,7 @@ describe('AnalyticsProvider readiness', () => {
     await waitFor(() => {
       expect(readyText()).toBe('ready')
     })
+
     expect(rudder.load).not.toHaveBeenCalled()
     expect(rudder.readyCallbacks).toHaveLength(0)
   })
@@ -87,6 +88,7 @@ describe('AnalyticsProvider readiness', () => {
     await waitFor(() => {
       expect(readyText()).toBe('ready')
     })
+
     expect(onError).not.toHaveBeenCalled()
   })
 

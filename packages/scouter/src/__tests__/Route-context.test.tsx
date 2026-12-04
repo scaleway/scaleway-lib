@@ -20,6 +20,7 @@ test('provides match to render prop', () => {
   )
 
   assert.exists(match)
+
   expect(match.params).toBeDefined()
   expect(match.isExact).toBeDefined()
 })
@@ -40,6 +41,7 @@ test('provides location to render prop', () => {
   )
 
   assert.exists(location)
+
   expect(location.pathname).toBe('/test')
   expect(location.search).toBe('?foo=bar')
 })
@@ -69,6 +71,7 @@ test('match has isExact flag', () => {
   )
 
   assert.exists(looseMatch)
+
   expect(exactMatch).toBeUndefined()
   expect(looseMatch).toBeDefined()
   expect(looseMatch.isExact).toBe(false)
@@ -90,5 +93,6 @@ test('match params are decoded', () => {
   )
 
   assert.exists(match)
+
   expect(match.params?.['param']).toBe('hello world')
 })
