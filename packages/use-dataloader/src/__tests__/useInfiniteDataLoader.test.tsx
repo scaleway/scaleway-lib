@@ -88,14 +88,17 @@ describe('useInfinitDataLoader', () => {
         wrapper,
       },
     )
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isFetching).toBe(true)
     expect(initialProps.method).toHaveBeenCalledTimes(1)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
     expect(result.current.isLoading).toBe(false)
@@ -112,34 +115,46 @@ describe('useInfinitDataLoader', () => {
         wrapper,
       },
     )
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isFetching).toBe(true)
     expect(result.current.isFetching).toBe(true)
     expect(initialProps.method).toHaveBeenCalledTimes(1)
+
     const [callArgs] = initialProps.method.mock.calls
+
     expect(callArgs?.[0]).toStrictEqual(expect.objectContaining({ page: 1 }))
     expect(callArgs?.[1]?.signal).toBeInstanceOf(AbortSignal)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isFetching).toBe(false)
+
     setCanResolve(false)
     act(() => {
       result.current.loadMore()
     })
+
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
+
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(initialProps.method).toHaveBeenCalledTimes(2)
+
     const [, secondCallArgs] = initialProps.method.mock.calls
+
     expect(secondCallArgs?.[0]).toStrictEqual(expect.objectContaining({ page: 2 }))
     expect(secondCallArgs?.[1]?.signal).toBeInstanceOf(AbortSignal)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
@@ -150,6 +165,7 @@ describe('useInfinitDataLoader', () => {
     await waitFor(() => {
       expect(result.current.isFetching).toBe(false)
     })
+
     expect(result.current.data).toStrictEqual([
       { data: 'Page 1 data', nextPage: 2 },
       { data: 'Page 2 data', nextPage: 3 },
@@ -165,41 +181,53 @@ describe('useInfinitDataLoader', () => {
         wrapper,
       },
     )
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(true)
     expect(result.current.isFetching).toBe(true)
     expect(initialProps.method).toHaveBeenCalledTimes(1)
+
     const [firstCallArgs] = initialProps.method.mock.calls
+
     expect(firstCallArgs?.[0]).toStrictEqual(expect.objectContaining({ page: 1 }))
     expect(firstCallArgs?.[1]?.signal).toBeInstanceOf(AbortSignal)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
     setCanResolve(false)
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isFetching).toBe(false)
+
     act(() => {
       result.current.loadMore()
     })
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
     expect(initialProps.method).toHaveBeenCalledTimes(2)
+
     const [, secondCallArgs] = initialProps.method.mock.calls
+
     expect(secondCallArgs?.[0]).toStrictEqual(expect.objectContaining({ page: 2 }))
     expect(secondCallArgs?.[1]?.signal).toBeInstanceOf(AbortSignal)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toStrictEqual([
       { data: 'Page 1 data', nextPage: 2 },
       { data: 'Page 2 data', nextPage: 3 },
     ])
+
     setCanResolve(false)
     resetCounter()
     act(() => {
@@ -212,6 +240,7 @@ describe('useInfinitDataLoader', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(result.current.data).toStrictEqual([
       { data: 'Page 1 data', nextPage: 2 },
       { data: 'Page 2 data', nextPage: 3 },
@@ -234,44 +263,60 @@ describe('useInfinitDataLoader', () => {
         wrapper,
       },
     )
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isFetching).toBe(false)
     expect(initialProps.method).toHaveBeenCalledTimes(0)
+
     rerender(localInitialProps)
+
     expect(result.current.data).toBeUndefined()
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isFetching).toBe(false)
     expect(initialProps.method).toHaveBeenCalledTimes(0)
+
     rerender({ ...localInitialProps, config: { ...config, enabled: true } })
+
     expect(result.current.data).toBeUndefined()
+
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
+
     const [firstCallArgs] = initialProps.method.mock.calls
+
     expect(firstCallArgs?.[0]).toStrictEqual(expect.objectContaining({ page: 1 }))
     expect(firstCallArgs?.[1]?.signal).toBeInstanceOf(AbortSignal)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
     setCanResolve(false)
+
     expect(initialProps.method).toHaveBeenCalledTimes(1)
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
     expect(result.current.isLoading).toBe(false)
     expect(result.current.isFetching).toBe(false)
+
     act(() => {
       result.current.loadMore()
     })
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
     expect(initialProps.method).toHaveBeenCalledTimes(2)
+
     const [, secondCallArgs] = initialProps.method.mock.calls
+
     expect(secondCallArgs?.[0]).toStrictEqual(expect.objectContaining({ page: 2 }))
     expect(secondCallArgs?.[1]?.signal).toBeInstanceOf(AbortSignal)
+
     setCanResolve(true)
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
@@ -282,6 +327,7 @@ describe('useInfinitDataLoader', () => {
     await waitFor(() => {
       expect(result.current.isLoading).toBe(false)
     })
+
     // After loadMore completes, we should still have only 2 calls
     // (initial load + loadMore), not 3, because reload reuses existing requests
     expect(initialProps.method).toHaveBeenCalledTimes(2)
@@ -289,6 +335,7 @@ describe('useInfinitDataLoader', () => {
       { data: 'Page 1 data', nextPage: 2 },
       { data: 'Page 2 data', nextPage: 3 },
     ])
+
     setCanResolve(false)
     resetCounter()
     act(() => {
@@ -301,6 +348,7 @@ describe('useInfinitDataLoader', () => {
     await waitFor(() => {
       expect(result.current.isFetching).toBe(false)
     })
+
     expect(result.current.data).toStrictEqual([
       { data: 'Page 1 data', nextPage: 2 },
       { data: 'Page 2 data', nextPage: 3 },
@@ -339,6 +387,7 @@ describe('useInfinitDataLoader', () => {
     await waitFor(() => {
       expect(result.current.isFetching).toBe(true)
     })
+
     expect(result.current.isLoading).toBe(false)
     expect(result.current.data).toStrictEqual([{ data: 'Page 1 data', nextPage: 2 }])
 
@@ -884,6 +933,7 @@ describe('useInfinitDataLoader', () => {
     })
 
     expect(result.current.hasNextPage).toBe(true)
+
     unmount()
 
     const { result: result2 } = renderHook(
@@ -930,6 +980,7 @@ describe('useInfinitDataLoader', () => {
     await waitFor(() => {
       expect(result.current.isLoading).toBe(true)
     })
+
     expect(signals).toHaveLength(1)
 
     // Change the key — this orphans the first request (removeObserver +

@@ -46,6 +46,7 @@ describe('isFetching', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
     // The optimistic flag set on mount must be cleared by the load that
@@ -63,6 +64,7 @@ describe('isFetching', () => {
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(onError).toHaveBeenCalledTimes(1)
 
     expect(result.current.isFetching).toBe(false)

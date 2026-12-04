@@ -23,6 +23,7 @@ describe.each(['cookie', 'localStorage'] satisfies StorageType[])('storemanager 
 
   it('should return null when not initialized', () => {
     const storeManager = createStore(storageType)
+
     expect(storeManager.getAudienceId()).toBeNull()
     expect(storeManager.getJwt('')).toBeNull()
   })
@@ -31,6 +32,7 @@ describe.each(['cookie', 'localStorage'] satisfies StorageType[])('storemanager 
     const storeManager = createStore(storageType)
     storeManager.setJwt({ jwtInfo: MOCK_ENCODED_JWT_COOKIE })
     storeManager.deleteJwt(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
+
     expect(storeManager.getJwt(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)).toBeNull()
   })
 
@@ -48,6 +50,7 @@ describe.each(['cookie', 'localStorage'] satisfies StorageType[])('storemanager 
   it('should store and retrieve audienceId', () => {
     const storeManager = createStore(storageType)
     storeManager.setAudienceId(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
+
     expect(storeManager.getAudienceId()).toBe(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
   })
 
@@ -61,6 +64,7 @@ describe.each(['cookie', 'localStorage'] satisfies StorageType[])('storemanager 
       },
     })
     storeManager.deleteAllJwts()
+
     expect(storeManager.getJwt(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)).toBeNull()
     expect(storeManager.getJwt('another-audience')).toBeNull()
   })
@@ -69,6 +73,7 @@ describe.each(['cookie', 'localStorage'] satisfies StorageType[])('storemanager 
 describe('storemanager storage type', () => {
   it('should default to cookie storage', () => {
     resetStorage()
+
     expect(createAuthStoreManager().getStorageType()).toBe('cookie')
   })
 
@@ -86,6 +91,7 @@ describe('migrate cookie to local storage', () => {
   it('should report nothing migrated when no cookie exists', () => {
     const localStorageStore = createStore('localStorage')
     const result = localStorageStore.migrateCookieToLocalStorage()
+
     expect(result.migrated).toBe(false)
     expect(result.audienceId).toBeUndefined()
   })
@@ -103,6 +109,7 @@ describe('migrate cookie to local storage', () => {
 
     // Migrate
     const result = localStorageStore.migrateCookieToLocalStorage()
+
     expect(result.migrated).toBe(true)
     expect(result.audienceId).toBe(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
 
@@ -126,9 +133,11 @@ describe('migrate cookie to local storage', () => {
     cookieStore.setJwt({ jwtInfo: MOCK_ENCODED_JWT_COOKIE })
 
     const first = localStorageStore.migrateCookieToLocalStorage()
+
     expect(first.migrated).toBe(true)
 
     const second = localStorageStore.migrateCookieToLocalStorage()
+
     expect(second.migrated).toBe(false)
 
     // localStorage still has the data

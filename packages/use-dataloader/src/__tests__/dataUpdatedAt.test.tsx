@@ -67,6 +67,7 @@ describe('dataUpdatedAt', () => {
       expect(last.current?.dataUpdatedAt).toBeGreaterThan(0)
     })
     const firstTimestamp = last.current?.dataUpdatedAt
+
     expect(method).toHaveBeenCalledTimes(1)
 
     // Unmount, then remount while the data is still fresh per dataLifetime:

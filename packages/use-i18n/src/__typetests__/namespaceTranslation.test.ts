@@ -47,6 +47,7 @@ describe('i18n - namespaceTranslation', () => {
     expectTypeOf(namespaceTranslation('describe')).parameters.not.toEqualTypeOf<['john']>()
 
     const { namespaceTranslation: namespaceTranslation2 } = useI18n<Locale>()
+
     expectTypeOf(namespaceTranslation2).parameter(0).not.toEqualTypeOf<'test'>()
   })
 })

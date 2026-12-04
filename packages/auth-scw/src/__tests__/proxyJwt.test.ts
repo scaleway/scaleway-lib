@@ -5,6 +5,7 @@ import { proxyJwt } from '../useAuthScw/proxyJwt'
 describe(proxyJwt, () => {
   it('should return the same JWT when updateJwt is undefined', () => {
     const result = proxyJwt(MOCK_ENCODED_JWT_COOKIE)
+
     expect(result).toBe(MOCK_ENCODED_JWT_COOKIE)
   })
 
@@ -14,6 +15,7 @@ describe(proxyJwt, () => {
       subMinuteOfExpires: 30,
       subSecondesOfExpires: 10,
     })
+
     expect(result).toBe(MOCK_ENCODED_JWT_COOKIE)
   })
 
@@ -23,6 +25,7 @@ describe(proxyJwt, () => {
       subMinuteOfExpires: 30,
       subSecondesOfExpires: 10,
     })
+
     expect(result.jwt?.expiresAt).toBeDefined()
     expect(result.jwt?.expiresAt).not.toBe(MOCK_ENCODED_JWT_COOKIE.jwt.expiresAt)
     expect(result.jwt?.expiresAt).toBeInstanceOf(Date)
@@ -42,11 +45,13 @@ describe(proxyJwt, () => {
     expectedExpiresAt.setSeconds(expectedExpiresAt.getSeconds() - subSecondesOfExpires)
 
     assert.exists(result.jwt?.expiresAt)
+
     expect(new Date(result.jwt.expiresAt).getTime()).toBe(expectedExpiresAt.getTime())
   })
 
   it('should use default values when updateJwt is undefined', () => {
     const result = proxyJwt(MOCK_ENCODED_JWT_COOKIE)
+
     expect(result).toBe(MOCK_ENCODED_JWT_COOKIE)
   })
 
@@ -56,6 +61,7 @@ describe(proxyJwt, () => {
       subMinuteOfExpires: 5,
       subSecondesOfExpires: 5,
     })
+
     expect(result.jwt?.audienceId).toBe(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
     expect(result.jwt?.ip).toBe(MOCK_ENCODED_JWT_COOKIE.jwt.ip)
     expect(result.jwt?.issuerId).toBe(MOCK_ENCODED_JWT_COOKIE.jwt.issuerId)
@@ -78,6 +84,7 @@ describe(proxyJwt, () => {
       subMinuteOfExpires: 10,
       subSecondesOfExpires: 5,
     })
+
     expect(result.jwt?.expiresAt).toBeUndefined()
     expect(result.jwt?.audienceId).toBe(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
     expect(result.token).toBe(MOCK_ENCODED_JWT_COOKIE.token)
@@ -91,6 +98,7 @@ describe(proxyJwt, () => {
     })
 
     assert.exists(result.jwt?.expiresAt)
+
     expect(new Date(result.jwt.expiresAt).getTime()).toBe(new Date(MOCK_ENCODED_JWT_COOKIE.jwt.expiresAt).getTime())
   })
 
@@ -100,6 +108,7 @@ describe(proxyJwt, () => {
       subMinuteOfExpires: 5,
       subSecondesOfExpires: 5,
     })
+
     expect(result).not.toBe(MOCK_ENCODED_JWT_COOKIE)
     expect(result.jwt).not.toBe(MOCK_ENCODED_JWT_COOKIE.jwt)
   })

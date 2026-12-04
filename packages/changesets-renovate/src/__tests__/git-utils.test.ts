@@ -123,6 +123,7 @@ catalog:
       const result = await findChangedDependenciesFromGit('abc123', 'def456')
 
       const packages = [...result.keys()]
+
       expect(packages).toHaveLength(2)
       expect(packages).toContain('package-a')
       expect(packages).toContain('package-c')

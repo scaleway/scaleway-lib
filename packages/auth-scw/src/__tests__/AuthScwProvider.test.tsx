@@ -102,6 +102,7 @@ describe('useauthscw provider', () => {
       expect(result.current.audienceId).toStrictEqual(MOCK_ENCODED_JWT_COOKIE.jwt.audienceId)
 
       const currentJWT = await result.current.getJWT()
+
       expect(currentJWT?.jwt?.jti).toStrictEqual(MOCK_ENCODED_JWT_COOKIE.jwt.jti)
       expect(currentJWT?.source).toBe('storage')
 
@@ -122,6 +123,7 @@ describe('useauthscw provider', () => {
       expect(result.current.authenticated).toBe(true)
 
       const currentJwt = await result.current.getJWT()
+
       expect(currentJwt?.token).toStrictEqual(MOCK_ENCODED_JWT_COOKIE.token)
       expect(currentJwt?.renewToken).toStrictEqual(MOCK_ENCODED_JWT_COOKIE.renewToken)
       // already initialized and not outdated.
@@ -157,6 +159,7 @@ describe('useauthscw provider', () => {
 
       await waitFor(async () => {
         const currentJWT = await result.current.getJWT()
+
         expect(currentJWT?.source).toBe('refreshSession')
       })
 
@@ -181,6 +184,7 @@ describe('useauthscw provider', () => {
 
       await waitFor(async () => {
         const currentJWT = await result.current.getJWT()
+
         expect(currentJWT).toBeUndefined()
       })
 
@@ -211,7 +215,9 @@ describe('useauthscw provider', () => {
       await waitFor(() => {
         expect(result.current.authenticated).toBe(false)
       })
+
       expect(mockDeleteJwt).toHaveBeenCalledTimes(1)
+
       await waitFor(() => {
         expect(result.current.audienceId).toBeUndefined()
       })

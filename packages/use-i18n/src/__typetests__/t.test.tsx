@@ -12,6 +12,7 @@ type I18NLocale = {
 describe('i18n - t', () => {
   it('should work with t function', () => {
     const { t } = useI18n<I18NLocale>()
+
     expectTypeOf(t('hello')).toEqualTypeOf<string>()
     expectTypeOf(t).parameter(0).not.toEqualTypeOf<'keydoesnotexists'>()
 
@@ -50,6 +51,7 @@ describe('i18n - t', () => {
     ).toEqualTypeOf<string>()
 
     const { t: t2 } = useI18n<Record<'', string>>()
+
     expectTypeOf(t2).parameter(0).not.toEqualTypeOf<'test'>()
   })
 })

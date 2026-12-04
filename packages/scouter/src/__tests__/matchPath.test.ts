@@ -16,6 +16,7 @@ describe(matchPath, () => {
       const path = ''
       const pathname = '/'
       const match = matchPath(pathname, path)
+
       expect(match).toBeNull()
     })
 
@@ -23,6 +24,7 @@ describe(matchPath, () => {
       const path = ''
       const pathname = '/somewhere/else'
       const match = matchPath(pathname, path)
+
       expect(match).toBeNull()
     })
   })
@@ -32,6 +34,7 @@ describe(matchPath, () => {
       const path = '/'
       const pathname = '/'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
     })
 
@@ -39,6 +42,7 @@ describe(matchPath, () => {
       const path = '/'
       const pathname = '/somewhere/else'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
     })
   })
@@ -48,6 +52,7 @@ describe(matchPath, () => {
       const path = '/somewhere'
       const pathname = '/somewhere'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
     })
 
@@ -55,6 +60,7 @@ describe(matchPath, () => {
       const path = '/somewhere'
       const pathname = '/somewhere/else'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
     })
   })
@@ -64,6 +70,7 @@ describe(matchPath, () => {
       const path = '/SomeWhere'
       const pathname = '/somewhere'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
     })
 
@@ -71,6 +78,7 @@ describe(matchPath, () => {
       const path = '/SomeWhere'
       const pathname = '/somewhere'
       const match = matchPath(pathname, path, { exact: true })
+
       expect(match).not.toBeNull()
     })
   })
@@ -80,6 +88,7 @@ describe(matchPath, () => {
       const path = '/test'
       const pathname = '/test'
       const match = matchPath(pathname, path, { exact: true })
+
       expect(match).not.toBeNull()
       expect(match?.isExact).toBe(true)
     })
@@ -88,6 +97,7 @@ describe(matchPath, () => {
       const path = '/test'
       const pathname = '/test/extra'
       const match = matchPath(pathname, path, { exact: true })
+
       expect(match).toBeNull()
     })
 
@@ -95,6 +105,7 @@ describe(matchPath, () => {
       const path = '/test'
       const pathname = '/test/extra'
       const match = matchPath(pathname, path, { exact: false })
+
       expect(match).not.toBeNull()
       expect(match?.isExact).toBe(false)
     })
@@ -105,6 +116,7 @@ describe(matchPath, () => {
       const path = '/users/:id'
       const pathname = '/users/123'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
       expect(match?.params).toStrictEqual({ id: '123' })
     })
@@ -113,6 +125,7 @@ describe(matchPath, () => {
       const path = '/users/:userId/posts/:postId'
       const pathname = '/users/123/posts/456'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
       expect(match?.params).toStrictEqual({ userId: '123', postId: '456' })
     })
@@ -121,6 +134,7 @@ describe(matchPath, () => {
       const path = '/:id'
       const pathname = '/a%20dynamic%20segment'
       const match = matchPath(pathname, path)
+
       expect(match).not.toBeNull()
       expect(match?.params).toStrictEqual({ id: 'a dynamic segment' })
     })
@@ -129,11 +143,13 @@ describe(matchPath, () => {
   describe('null/undefined handling', () => {
     it('returns null when pathname is undefined', () => {
       const match = matchPath(undefined, '/test')
+
       expect(match).toBeNull()
     })
 
     it('returns null when route is undefined', () => {
       const match = matchPath('/test', undefined)
+
       expect(match).toBeNull()
     })
   })
@@ -144,6 +160,7 @@ describe(matchPaths, () => {
     const path = ['/somewhere', '/elsewhere']
     const pathname = '/elsewhere'
     const match = matchPaths(pathname, path)
+
     expect(match).not.toBeNull()
   })
 
@@ -151,6 +168,7 @@ describe(matchPaths, () => {
     const path = ['/somewhere', '/elsewhere']
     const pathname = '/elsewhere'
     const match = matchPaths(pathname, path)
+
     expect(match).not.toBeNull()
   })
 
@@ -158,6 +176,7 @@ describe(matchPaths, () => {
     const path = ['/somewhere', '/elsewhere']
     const pathname = '/elsewhere/else'
     const match = matchPaths(pathname, path)
+
     expect(match).not.toBeNull()
   })
 
@@ -165,6 +184,7 @@ describe(matchPaths, () => {
     const path = ['/somewhere', '/']
     const pathname = '/elsewhere/else'
     const match = matchPaths(pathname, path)
+
     expect(match).not.toBeNull()
   })
 
@@ -172,6 +192,7 @@ describe(matchPaths, () => {
     const path = ['/somewhere', '/']
     const pathname = '/somewhere'
     const match = matchPaths(pathname, path)
+
     expect(match).not.toBeNull()
   })
 })

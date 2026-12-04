@@ -33,6 +33,7 @@ test('creates history with initialEntries', () => {
   )
 
   assert.exists(location.pathname)
+
   expect(location.pathname).toBe('/initial-path')
 })
 
@@ -54,6 +55,7 @@ test('creates history with initialIndex', () => {
   )
 
   assert.exists(location.pathname)
+
   expect(location.pathname).toBe('/second')
 })
 
@@ -73,6 +75,7 @@ test('provides default initialEntries when not specified', () => {
   )
 
   assert.exists(location.pathname)
+
   expect(location.pathname).toBe('/')
 })
 
@@ -102,5 +105,6 @@ test('provides root route context', () => {
   )
 
   assert.exists(match.params)
+
   expect(match.params).toStrictEqual({})
 })

@@ -20,6 +20,7 @@ describe('that always renders', () => {
       search: '?search=foo',
       hash: '#hash',
     }
+
     expect(() => {
       render(
         <MemoryRouter>
@@ -36,6 +37,7 @@ describe('that always renders', () => {
         someState: 'state',
       },
     }
+
     expect(() => {
       render(
         <MemoryRouter>

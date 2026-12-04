@@ -44,6 +44,7 @@ describe(useStateReset, () => {
     act(() => {
       result.current[1](2)
     })
+
     expect(result.current[0]).toBe(2)
 
     rerender({ deps: ['b'] })

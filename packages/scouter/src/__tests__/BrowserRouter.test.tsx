@@ -58,6 +58,7 @@ describe('component BrowserRouter', () => {
     )
 
     assert.exists(match.params)
+
     expect(match.params).toStrictEqual({})
   })
 
@@ -78,6 +79,7 @@ describe('component BrowserRouter', () => {
     )
 
     assert.exists(location.pathname)
+
     expect(location.pathname).toBeTypeOf('string')
   })
 })

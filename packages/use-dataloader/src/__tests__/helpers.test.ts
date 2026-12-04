@@ -13,6 +13,7 @@ describe(marshalQueryKey, () => {
 
   it('should accept primitive array', () => {
     const date = new Date('2021')
+
     expect(marshalQueryKey(['defaultKey', 3, null, false, date, true])).toBe(
       'defaultKey.3.false.2021-01-01T00:00:00.000Z.true',
     )

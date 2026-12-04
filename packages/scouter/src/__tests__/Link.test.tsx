@@ -14,6 +14,7 @@ test('renders anchor tag with correct href', () => {
 
   const a = screen.getByRole('link', { name: /click me/iv })
   assert.exists(a)
+
   expect(a.getAttribute('href')).toBe('/target')
 })
 
@@ -26,6 +27,7 @@ test('with to string', () => {
 
   const a = screen.getByRole('link', { name: /link/iv })
   assert.exists(a)
+
   expect(a.getAttribute('href')).toBe('/path')
 })
 
@@ -38,6 +40,7 @@ test('with to object', () => {
 
   const a = screen.getByRole('link', { name: /link/iv })
   assert.exists(a)
+
   expect(a.getAttribute('href')).toBe('/path?foo=bar#section')
 })
 
@@ -83,6 +86,7 @@ test('with component prop', () => {
   )
 
   const a = screen.getByRole('link', { name: /link/iv })
+
   expect(a.dataset['custom']).toBe('true')
   expect(a.getAttribute('href')).toBe('/path')
 })
@@ -132,6 +136,7 @@ test('onClick with modifier keys does not prevent default', () => {
 
   assert.exists(a)
   const defaultPrevented = !a.dispatchEvent(event)
+
   expect(defaultPrevented).toBe(false)
 })
 
@@ -153,6 +158,7 @@ test('onClick with target="_blank" does not prevent default', () => {
 
   assert.exists(a)
   const defaultPrevented = !a.dispatchEvent(event)
+
   expect(defaultPrevented).toBe(false)
 })
 
@@ -216,6 +222,7 @@ test('passes through other anchor props', () => {
   )
 
   const a = screen.getByRole('link', { name: /link/iv })
+
   expect(a.className).toBe('custom-class')
   expect(a.id).toBe('custom-id')
   expect(a.title).toBe('Custom title')

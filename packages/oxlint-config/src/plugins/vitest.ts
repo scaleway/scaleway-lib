@@ -133,6 +133,30 @@ export default defineConfig({
          */
         'vitest/padding-around-after-all-blocks': 'error',
         /**
+         * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-after-each-blocks
+         */
+        'vitest/padding-around-after-each-blocks': 'error',
+        /**
+         * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-all
+         */
+        'vitest/padding-around-all': 'error',
+        /**
+         * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-all-blocks
+         */
+        'vitest/padding-around-before-all-blocks': 'error',
+        /**
+         * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-before-each-blocks
+         */
+        'vitest/padding-around-before-each-blocks': 'error',
+        /**
+         * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-describe-blocks
+         */
+        'vitest/padding-around-describe-blocks': 'error',
+        /**
+         * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-expect-groups
+         */
+        'vitest/padding-around-expect-groups': 'error',
+        /**
          * @see https://oxc.rs/docs/guide/usage/linter/rules/vitest/padding-around-test-blocks
          */
         'vitest/padding-around-test-blocks': 'error',

@@ -5,6 +5,7 @@ import { useCountdown } from '../'
 describe('usecountdown', () => {
   it('should initialize with the provided duration', () => {
     const { result } = renderHook(() => useCountdown({ duration: 5 }))
+
     expect(result.current.timeLeft).toBe(5)
   })
 
@@ -14,10 +15,13 @@ describe('usecountdown', () => {
     act(() => {
       result.current.startCountdown()
     })
+
     expect(result.current.timeLeft).toBe(5)
+
     act(() => {
       vi.advanceTimersByTime(1000)
     })
+
     expect(result.current.timeLeft).toBe(4)
   })
 
@@ -27,11 +31,15 @@ describe('usecountdown', () => {
     act(() => {
       vi.advanceTimersByTime(1000)
     })
+
     expect(result.current.timeLeft).toBe(4)
+
     act(() => {
       vi.advanceTimersByTime(1000)
     })
+
     expect(result.current.timeLeft).toBe(3)
+
     vi.useRealTimers()
   })
 
@@ -41,11 +49,15 @@ describe('usecountdown', () => {
     act(() => {
       vi.advanceTimersByTime(1000)
     })
+
     expect(result.current.timeLeft).toBe(0)
+
     act(() => {
       vi.advanceTimersByTime(1000)
     })
+
     expect(result.current.timeLeft).toBe(0)
+
     vi.useRealTimers()
   })
 
@@ -55,11 +67,15 @@ describe('usecountdown', () => {
     act(() => {
       vi.advanceTimersByTime(1000)
     })
+
     expect(result.current.timeLeft).toBe(4)
+
     act(() => {
       result.current.startCountdown()
     })
+
     expect(result.current.timeLeft).toBe(5)
+
     vi.useRealTimers()
   })
 })

@@ -19,6 +19,7 @@ describe('useinterval', () => {
       useInterval(callback, 100)
     })
     vi.advanceTimersByTime(300)
+
     expect(setInterval).toHaveBeenCalledTimes(1)
     expect(callback).toHaveBeenCalledTimes(3)
   })
@@ -29,6 +30,7 @@ describe('useinterval', () => {
       useInterval(callback, undefined as number | null | undefined)
     })
     vi.advanceTimersByTime(300)
+
     expect(setInterval).toHaveBeenCalledTimes(0)
     expect(callback).toHaveBeenCalledTimes(0)
   })
@@ -39,6 +41,7 @@ describe('useinterval', () => {
       useInterval(callback, null)
     })
     vi.advanceTimersByTime(300)
+
     expect(setInterval).toHaveBeenCalledTimes(0)
     expect(callback).toHaveBeenCalledTimes(0)
   })

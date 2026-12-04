@@ -16,6 +16,7 @@ describe('useStorage - Client side', () => {
 
     it('works', () => {
       const { result } = renderHook(() => useLocalStorage<string>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -35,6 +36,7 @@ describe('useStorage - Client side', () => {
 
     it('works with false value', () => {
       const { result } = renderHook(() => useLocalStorage<boolean>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -54,6 +56,7 @@ describe('useStorage - Client side', () => {
 
     it('works with 0 value', () => {
       const { result } = renderHook(() => useLocalStorage<number>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -77,6 +80,7 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useLocalStorage<string>(KEY))
+
       expect(result.current[0]).toBe('previous')
     })
 
@@ -86,11 +90,13 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useLocalStorage<string>(KEY))
+
       expect(result.current[0]).toBeNull()
     })
 
     it('works with initialValue', () => {
       const { result } = renderHook(() => useLocalStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('initial')
     })
 
@@ -100,6 +106,7 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useLocalStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('previous')
     })
 
@@ -109,6 +116,7 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useLocalStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('initial')
     })
   })
@@ -120,6 +128,7 @@ describe('useStorage - Client side', () => {
 
     it('works', () => {
       const { result } = renderHook(() => useSessionStorage<string>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -139,6 +148,7 @@ describe('useStorage - Client side', () => {
 
     it('works with false value', () => {
       const { result } = renderHook(() => useSessionStorage<boolean>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -158,6 +168,7 @@ describe('useStorage - Client side', () => {
 
     it('works with 0 value', () => {
       const { result } = renderHook(() => useSessionStorage<number>(KEY))
+
       expect(result.current[0]).toBeNull()
 
       act(() => {
@@ -181,6 +192,7 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useSessionStorage<string>(KEY))
+
       expect(result.current[0]).toBe('previous')
     })
 
@@ -190,11 +202,13 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useSessionStorage<string>(KEY))
+
       expect(result.current[0]).toBeNull()
     })
 
     it('works with initialValue', () => {
       const { result } = renderHook(() => useSessionStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('initial')
     })
 
@@ -204,6 +218,7 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useSessionStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('previous')
     })
 
@@ -213,6 +228,7 @@ describe('useStorage - Client side', () => {
       })
 
       const { result } = renderHook(() => useSessionStorage<string>(KEY, 'initial'))
+
       expect(result.current[0]).toBe('initial')
     })
   })

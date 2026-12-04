@@ -22,6 +22,7 @@ export default defineConfig({
         'react/refs': 'warn',
         'react/set-state-in-effect': 'warn',
 
+        'typescript/no-unsafe-class-instance-assignment': 'warn',
         'typescript/no-unsafe-type-assertion': 'warn',
         'typescript/strict-boolean-expressions': 'warn',
       },

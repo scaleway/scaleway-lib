@@ -121,6 +121,7 @@ describe('useBlockNavigation - renderHook tests', () => {
       wrapper: wrapper2,
       initialProps: { enabled: true },
     })
+
     expect(result.current.enabled).toBe(true)
     expect(result.current.hasPendingNavigation).toBe(false)
 
@@ -260,11 +261,14 @@ test('form use case', async () => {
 
   // Try to go back home -> should work because not dirty
   await userEvent.click(screen.getByRole('link', { name: 'Go home' }))
+
   expect(screen.getByRole('heading', { name: 'Home' })).toBeVisible()
 
   // Go back to form
   await userEvent.click(screen.getByRole('link', { name: 'Go to form' }))
+
   expect(screen.getByRole('heading', { name: 'Form' })).toBeVisible()
+
   // Fill form
   await userEvent.type(screen.getByPlaceholderText('Name'), 'John')
   // Try to navigate
@@ -293,7 +297,9 @@ test('form use case', async () => {
 
   // Go to form again
   await userEvent.click(screen.getByRole('link', { name: 'Go to form' }))
+
   expect(screen.getByRole('heading', { name: 'Form' })).toBeVisible()
+
   // Fill the form again
   await userEvent.type(screen.getByPlaceholderText('Name'), 'Jane')
   // Submit form
@@ -395,6 +401,7 @@ test(
 
     // Go to form
     await userEvent.click(screen.getByRole('link', { name: 'Go to form' }))
+
     expect(screen.getByRole('heading', { name: 'Form' })).toBeVisible()
 
     // Fill form - this should update query params without blocking

@@ -16,10 +16,13 @@ describe('usevisualpersistence', () => {
     const key = 'key.example'
 
     const { result } = renderHook(() => useVisualPersistence(key))
+
     expect(result.current.isHidden).toBe(false)
+
     act(() => {
       result.current.hide()
     })
+
     expect(result.current.isHidden).toBe(true)
     expect(localStorage.getItem(`visualPersistency.${key}`)).toBe('true')
   })
@@ -31,9 +34,11 @@ describe('usevisualpersistence', () => {
     const { result } = renderHook(() => useVisualPersistence(key))
 
     expect(result.current.isHidden).toBe(true)
+
     act(() => {
       result.current.restore()
     })
+
     expect(localStorage.getItem(`visualPersistency.${key}`)).toBe('false')
     expect(result.current.isHidden).toBe(false)
   })
@@ -46,10 +51,13 @@ describe('usevisualpersistence', () => {
         usePrefix: false,
       }),
     )
+
     expect(result.current.isHidden).toBe(false)
+
     act(() => {
       result.current.hide()
     })
+
     expect(result.current.isHidden).toBe(true)
     expect(localStorage.getItem(key)).toBe('true')
   })

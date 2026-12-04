@@ -80,6 +80,7 @@ describe(Prompt, () => {
         retry: vi.fn<() => void>(),
       }
       blockCallback(mockTransition)
+
       expect(capturedTransition).toBe(mockTransition)
     }
   })
@@ -97,6 +98,7 @@ describe(Prompt, () => {
     )
 
     expect(blockSpy).toHaveBeenCalledTimes(1)
+
     const blockCallback = blockSpy.mock.calls[0]?.[0]
 
     if (blockCallback) {
@@ -129,6 +131,7 @@ describe(Prompt, () => {
     )
 
     expect(blockSpy).toHaveBeenCalledTimes(1)
+
     const blockCallback = blockSpy.mock.calls[0]?.[0]
 
     if (blockCallback) {
@@ -159,6 +162,7 @@ describe(Prompt, () => {
     )
 
     expect(blockSpy).toHaveBeenCalledTimes(1)
+
     const blockCallback = blockSpy.mock.calls[0]?.[0]
 
     if (blockCallback) {
@@ -190,6 +194,7 @@ describe(Prompt, () => {
     )
 
     expect(blockSpy).toHaveBeenCalledTimes(1)
+
     const blockCallback = blockSpy.mock.calls[0]?.[0]
 
     if (blockCallback) {

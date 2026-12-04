@@ -58,6 +58,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
     await act(async () => {
@@ -85,6 +86,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(onSuccess.mock.calls.length).toBeGreaterThanOrEqual(2)
     })
+
     expect(onSuccess).toHaveBeenCalledWith('success-data')
   })
 
@@ -99,6 +101,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
     globalThis.dispatchEvent(new Event('focus'))
@@ -119,6 +122,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(result.current.isError).toBe(true)
     })
+
     expect(onError).toHaveBeenCalledTimes(1)
 
     globalThis.dispatchEvent(new Event('focus'))
@@ -162,6 +166,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(result.current.dataLoader.isSuccess).toBe(true)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
     await act(async () => {
@@ -186,6 +191,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(result.current.dataLoader.isSuccess).toBe(true)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
     await act(async () => {
@@ -205,6 +211,7 @@ describe('onSuccess/onError handlers', () => {
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
 
     unmount()
@@ -218,6 +225,7 @@ describe('onSuccess/onError handlers', () => {
         resolve()
       }, 50)
     })
+
     expect(onSuccess).toHaveBeenCalledTimes(1)
   })
 
