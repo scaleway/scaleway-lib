@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+### Patch Changes
+
+- [#4233](https://github.com/scaleway/scaleway-lib/pull/4233) [`29e1d36`](https://github.com/scaleway/scaleway-lib/commit/29e1d36e8c177f1ef4e6d4921f829cdfa35ce449) Thanks [@chambo-e](https://github.com/chambo-e)! - correct peerDeps to oxlint to >= 1.96.0
+
 ## 1.2.0
 
 ### Minor Changes
