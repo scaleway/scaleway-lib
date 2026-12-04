@@ -1,5 +1,15 @@
 # Change Log
 
+## 4.1.0
+
+### Minor Changes
+
+- [#4195](https://github.com/scaleway/scaleway-lib/pull/4195) [`d3fb37d`](https://github.com/scaleway/scaleway-lib/commit/d3fb37d79a5634c7034115a00b3aa4c94898cefb) Thanks [@chambo-e](https://github.com/chambo-e)! - New `APOSTROPHE_ESCAPES_PLACEHOLDER` check: a single apostrophe directly before a placeholder (`l'{count}`) escapes it in ICU, rendering the literal text and never substituting the variable. The validator now reports it; doubling the apostrophe (`l''{count}`) keeps it a real apostrophe with a live placeholder.
+
+### Patch Changes
+
+- [#4195](https://github.com/scaleway/scaleway-lib/pull/4195) [`d3fb37d`](https://github.com/scaleway/scaleway-lib/commit/d3fb37d79a5634c7034115a00b3aa4c94898cefb) Thanks [@chambo-e](https://github.com/chambo-e)! - Malformed locale files now fail the run instead of being silently skipped with exit code 0: broken JSON reports `INVALID_JSON`, modules that fail to import report `IMPORT_FAILED`, missing default exports report `MISSING_DEFAULT_EXPORT`, and default exports that are not objects of string values — arrays included — report `INVALID_LOCALES_FILE`. Non-string values no longer surface as bogus ICU parser errors.
+
 ## 4.0.15
 
 ### Patch Changes
