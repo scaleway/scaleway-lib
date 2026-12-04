@@ -40,7 +40,7 @@ const isPackageJson = (value: unknown): value is PackageJson => {
   if (typeof value !== 'object' || value === null) {
     return false
   }
-  return 'name' in value && typeof value['name'] === 'string'
+  return 'name' in value && typeof value.name === 'string'
 }
 
 /**
