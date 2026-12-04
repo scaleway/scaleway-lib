@@ -1,5 +1,11 @@
 # Change Log
 
+## 4.0.8
+
+### Patch Changes
+
+- [#4215](https://github.com/scaleway/scaleway-lib/pull/4215) [`dfe9144`](https://github.com/scaleway/scaleway-lib/commit/dfe9144da5ffa47575ef163c09e2789287c14c17) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `@changesets/config` to `4.1.0`.
+
 ## 4.0.7
 
 ### Patch Changes

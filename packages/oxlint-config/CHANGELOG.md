@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- [#4231](https://github.com/scaleway/scaleway-lib/pull/4231) [`734e5a7`](https://github.com/scaleway/scaleway-lib/commit/734e5a7af63df800af05a0dbecd37e57f801ee1b) Thanks [@chambo-e](https://github.com/chambo-e)! - Enable new rules:
+  
+  - `typescript/no-generated-empty-object-type`
+  - `typescript/no-unsafe-class-instance-assignment`
+  - `typescript/no-unsafe-enum-assignment`
+  - `vitest/padding-around-after-each-blocks`
+  - `vitest/padding-around-all`
+  - `vitest/padding-around-before-all-blocks`
+  - `vitest/padding-around-before-each-blocks`
+  - `vitest/padding-around-describe-blocks`
+  - `vitest/padding-around-expect-groups`
+  
+  All are set to `error`, so code that previously passed may now fail lint until fixed.
+
 ## 1.1.5
 
 ### Patch Changes
