@@ -28,7 +28,7 @@ export const isPackageJson = (value: unknown): value is PackageJson => {
   if (typeof value !== 'object' || value === null) {
     return false
   }
-  return 'name' in value && typeof value['name'] === 'string'
+  return 'name' in value && typeof value.name === 'string'
 }
 
 const readPackageJson = async (file: string) => {
@@ -46,7 +46,7 @@ export const isPnpmWorkspaceYaml = (value: unknown): value is PnpmWorkspaceYaml 
   if (typeof value !== 'object' || value === null) {
     return false
   }
-  return 'packages' in value && Array.isArray(value['packages'])
+  return 'packages' in value && Array.isArray(value.packages)
 }
 
 const readPnpmWorkspaceYaml = async (file: string) => {
