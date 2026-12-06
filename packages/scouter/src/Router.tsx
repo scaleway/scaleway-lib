@@ -1,6 +1,7 @@
 import type { History } from 'history'
 import type { PropsWithChildren } from 'react'
 import { useLayoutEffect, useMemo, useState } from 'react'
+import { NuqsAdapter } from './NuqsAdapter'
 import { HistoryContext } from './useHistory'
 import { LocationContext } from './useLocation'
 import type { RouteContextValue } from './useRouteContext'
@@ -29,7 +30,9 @@ export const Router = ({ history, children }: PropsWithChildren<{ history: Histo
   return (
     <HistoryContext.Provider value={history}>
       <LocationContext.Provider value={location}>
-        <RouteContext.Provider value={rootRouteValue}>{children}</RouteContext.Provider>
+        <RouteContext.Provider value={rootRouteValue}>
+          <NuqsAdapter>{children}</NuqsAdapter>
+        </RouteContext.Provider>
       </LocationContext.Provider>
     </HistoryContext.Provider>
   )

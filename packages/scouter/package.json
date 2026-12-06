@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "history": "catalog:",
+    "nuqs": "catalog:",
     "regexparam": "catalog:"
   },
   "devDependencies": {

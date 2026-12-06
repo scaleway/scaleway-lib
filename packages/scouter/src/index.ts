@@ -30,3 +30,6 @@ export { useBlockNavigation, type ShouldBlockCallback } from './helpers/useBlock
 export { useNavigate } from './helpers/useNavigate'
 export { useRouteParams } from './helpers/useRouteParams'
 export { useSafeQueryParams } from './helpers/useSafeQueryParams'
+
+// controle every export on ./nuqs
+export * from './nuqs'
