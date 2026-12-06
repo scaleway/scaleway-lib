@@ -14,7 +14,7 @@ catalog:
   '@formatjs/icu-messageformat-parser': 3.5.23
   '@growthbook/growthbook-react': 2.2.0
   '@manypkg/cli': 0.25.1
-  '@rudderstack/analytics-js': 3.36.1
+  '@rudderstack/analytics-js': 3.37.0
   '@scaleway/sdk-client': 2.19.0
   '@scaleway/sdk-iam': 2.23.2
   '@segment/analytics-next': 1.84.4
