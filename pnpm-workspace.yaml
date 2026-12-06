@@ -56,6 +56,7 @@ catalog:
   '@testing-library/dom': 10.4.2
   pkg-pr-new: 0.0.95
   memfs: 4.80.1
+  nuqs: 2.10.3
   tsrs: 7.1.0-beta.tsrs9
 
 catalogMode: strict
