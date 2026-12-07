@@ -205,8 +205,8 @@ catalogs:
       specifier: 0.25.1
       version: 0.25.1
     '@rudderstack/analytics-js':
-      specifier: 3.36.1
-      version: 3.36.1
+      specifier: 3.37.0
+      version: 3.37.0
     '@scaleway/sdk-client':
       specifier: 2.19.0
       version: 2.19.0
@@ -352,7 +352,7 @@ importers:
         version: 0.25.1
       '@rudderstack/analytics-js':
         specifier: 'catalog:'
-        version: 3.36.1
+        version: 3.37.0
       '@scaleway/changesets-renovate':
         specifier: workspace:*
         version: link:packages/changesets-renovate
@@ -582,7 +582,7 @@ importers:
     dependencies:
       '@rudderstack/analytics-js':
         specifier: 'catalog:'
-        version: 3.36.1
+        version: 3.37.0
       '@segment/analytics-next':
         specifier: 'catalog:'
         version: 1.84.4
@@ -1388,8 +1388,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@rudderstack/analytics-js@3.36.1':
-    resolution: {integrity: sha512-sKJIn/D/tlPfTV70+P+m+/UeYYjuIidJhUAApRsk+Kagm0kjj+j+DpXmIcWEv0wpbT0RuDJXtyevb6sgEeb4lw==}
+  '@rudderstack/analytics-js@3.37.0':
+    resolution: {integrity: sha512-bB3sJBo0yRJmzyTjlkx2oLCynHHUO/ZpWCtjLUxBBKjGnXTTn1xg04ys1Kh+/uPrEaejGhaCro4GqbSBRcdHmg==}
 
   '@scaleway/random-name@6.0.2':
     resolution: {integrity: sha512-fhR2aCzxoZlOZcCM42srbALdpdqMy79LwOK5mVf4sGG1uknn095mr5PQ/0/zwfk/FX2KycZwbKJzr4zP6CG3Zg==}
@@ -3403,7 +3403,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@rudderstack/analytics-js@3.36.1': {}
+  '@rudderstack/analytics-js@3.37.0': {}
 
   '@scaleway/random-name@6.0.2': {}
 
