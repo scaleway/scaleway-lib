@@ -46,10 +46,10 @@ New nuqs API:
 import { parsersAs, useQueryStates } from '@scaleway/scouter'
 
 const listParams = {
-  q: parsersAs.parseAsString,
-  page: parsersAs.parseAsInteger.withDefault(0),
-  status: parsersAs.parseAsStringEnum(['active', 'archived']),
-  tag: parsersAs.parseAsNativeArrayOf(parsersAs.parseAsString),
+  q: parsersAs.string,
+  page: parsersAs.integer.withDefault(0),
+  status: parsersAs.stringEnum(['active', 'archived']),
+  tag: parsersAs.nativeArrayOf(parsersAs.parseAsString),
 }
 
 const Projects = () => {
@@ -72,19 +72,19 @@ const Projects = () => {
 
 | Legacy (zod)                               | New (`parsersAs`)                                         |
 | ------------------------------------------ | --------------------------------------------------------- |
-| `z.string()`                               | `parseAsString`                                           |
-| `z.coerce.number()`                        | `parseAsFloat`                                            |
-| `z.coerce.number().int()`                  | `parseAsInteger`                                          |
-| `z.boolean()` / `z.coerce.boolean()`       | `parseAsBoolean`                                          |
-| `z.enum(['active', 'archived'])`           | `parseAsStringEnum(['active', 'archived'])`               |
-| `z.literal('a')`                           | `parseAsStringLiteral(['a'])`                             |
-| `z.literal(42)`                            | `parseAsNumberLiteral([42])`                              |
-| ISO date string (`YYYY-MM-DD`)             | `parseAsIsoDate` (yields `Date`)                          |
-| ISO datetime string                        | `parseAsIsoDateTime` (yields `Date`)                      |
-| epoch-milliseconds date                    | `parseAsTimestamp` (yields `Date`)                        |
-| `z.array(z.string())` + `treatKeysAsArray` | `parseAsNativeArrayOf(parseAsString)`                     |
+| `z.string()`                               | `parseAs.string`                                           |
+| `z.coerce.number()`                        | `parseAs.float`                                            |
+| `z.coerce.number().int()`                  | `parseAs.integer`                                          |
+| `z.boolean()` / `z.coerce.boolean()`       | `parseAs.boolean`                                          |
+| `z.enum(['active', 'archived'])`           | `parseAs.stringEnum(['active', 'archived'])`               |
+| `z.literal('a')`                           | `parseAs.stringLiteral(['a'])`                             |
+| `z.literal(42)`                            | `parseAs.numberLiteral([42])`                              |
+| ISO date string (`YYYY-MM-DD`)             | `parseAs.isoDate` (yields `Date`)                          |
+| ISO datetime string                        | `parseAs.isoDateTime` (yields `Date`)                      |
+| epoch-milliseconds date                    | `parseAs.timestamp` (yields `Date`)                        |
+| `z.array(z.string())` + `treatKeysAsArray` | `parseAs.nativeArrayOf(parseAsString)`                     |
 | `.default(x)` on the schema                | `.withDefault(x)` on the parser                           |
-| nested object (last resort)                | `parseAsJson(zodSchema)` (zod implements Standard Schema) |
+| nested object (last resort)                | `parseAs.json(zodSchema)` (zod implements Standard Schema) |
 
 ## Behaviour changes to apply
 
@@ -106,12 +106,12 @@ const Projects = () => {
 
 ## Gotchas
 
-- Arrays: `parseAsNativeArrayOf` serializes as repeated keys (`?tag=a&tag=b`), preserving the
+- Arrays: `parseAs.nativeArrayOf` serializes as repeated keys (`?tag=a&tag=b`), preserving the
   legacy URL format, and already ships with a `[]` default — never chain `.withDefault` on it and
-  expect `null` for a missing key; you get `[]`. `parseAsArrayOf` instead joins items with commas
+  expect `null` for a missing key; you get `[]`. `parseAs.arrayOf` instead joins items with commas
   and URI-encodes them — a different URL format, so reach for it only when changing format
   deliberately.
-- Range separators: `parseAsDateRange` / `parseAsNumberRange` pack both bounds into one key
+- Range separators: `parseAs.dateRange` / `parseAs.numberRange` pack both bounds into one key
   (`?price=10~50`). The default `~` is safe; a custom separator must never occur inside the
   values — `-` breaks ISO date ranges, which parse as `null` (silently), not garbage.
 - Encapsulation: import from `@scaleway/scouter` only. Scouter is the boundary between the app
@@ -123,10 +123,10 @@ const Projects = () => {
 
 ## New capabilities worth adopting while migrating
 
-- `parseAsIndex` maps a 1-based URL value to a 0-based state (`?page=3` → `2`) — fits pagination
+- `parseAs.index` maps a 1-based URL value to a 0-based state (`?page=3` → `2`) — fits pagination
   without offset arithmetic.
-- `parseAsHex` carries numbers as compact hex strings (`?size=ff` → `255`).
-- `parseAsDateRange` / `parseAsNumberRange` pack min/max bounds into a single key.
+- `parseAs.hex` carries numbers as compact hex strings (`?size=ff` → `255`).
+- `parseAs.dateRange` / `parseAs.numberRange` pack min/max bounds into a single key.
 
 ## Done when
 
