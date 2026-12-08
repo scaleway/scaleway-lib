@@ -46,7 +46,8 @@ type UseSafeQueryParamsReturnType<T extends z.ZodObject<any>> = ReturnType<typeo
 /**
  *
  * @deprecated zod will be deprecated inside queryParams in favor of nuqs.
- * Use useQueryStates expose from
+ * Use `useQueryStates` with `parsersAs` from `@scaleway/scouter` instead — see the migration
+ * guide at `skills/migrations/zod-to-nuqs.md`.
  */
 export const useSafeQueryParams =
   // oxlint-disable-next-line typescript-eslint/no-explicit-any
