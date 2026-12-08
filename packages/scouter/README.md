@@ -100,17 +100,16 @@ A query params system based on [nuqs](https://nuqs.47ng.com): typed values (numb
 dates, arrays), defaults, throttled batched URL updates, and a shared route/pages contract — with
 the same URL format as the legacy API (arrays stay repeated keys: `?tag=a&tag=b`).
 
-Import from `@scaleway/scouter` — or the grouped `@scaleway/scouter/nuqs` subpath for the whole
-query params surface — never from `nuqs` directly (scouter is the encapsulation boundary): every
-parser, nuqs's and scouter's custom ones, lives behind the single `parserSchema` object. Every
-scouter router mounts the adapter for you, so the hooks work out of the box:
+Import from `@scaleway/scouter` — never from `nuqs` directly (scouter is the encapsulation
+boundary): every parser, nuqs's and scouter's custom ones, lives behind the single `parsersAs`
+object. Every scouter router mounts the adapter for you, so the hooks work out of the box:
 
 ```tsx
-import { BrowserRouter, parserSchema, useQueryStates } from '@scaleway/scouter'
+import { BrowserRouter, parsersAs, useQueryStates } from '@scaleway/scouter'
 
 const listParams = {
-  page: parserSchema.integer.withDefault(1),
-  q: parserSchema.string,
+  page: parsersAs.parseAsInteger.withDefault(1),
+  q: parsersAs.parseAsString,
 }
 
 const Projects = () => {
@@ -147,11 +146,11 @@ as a potentially breaking change and re-check the adapter against upstream.
 
 **Non-flat state** — two patterns, plus an escape hatch:
 
-- separate flat keys when bounds are independent: `{ min: parserSchema.isoDate, max: parserSchema.isoDate }`
-- single-key ranges when bounds change together: `parserSchema.dateRange('~')` / `parserSchema.numberRange('~')`
+- separate flat keys when bounds are independent: `{ min: parsersAs.parseAsIsoDate, max: parsersAs.parseAsIsoDate }`
+- single-key ranges when bounds change together: `parsersAs.parseAsDateRange('~')` / `parsersAs.parseAsNumberRange('~')`
   (`?price=10~50`) — the custom separator must not occur inside the values: the default `~` is
   safe, `-` breaks ISO date ranges (they parse as `null`, not garbage)
-- `parserSchema.json(schema)` as a last resort for genuinely nested state
+- `parsersAs.parseAsJson(schema)` as a last resort for genuinely nested state
 
 **Differences with `useSafeQueryParams`**:
 
@@ -167,17 +166,33 @@ as a potentially breaking change and re-check the adapter against upstream.
 - N simultaneous updates land as one history entry (throttled), so back/forward behaves like one
   step
 
-Translation table for a gradual migration:
+Translation table for a gradual migration — the full guide with before/after examples lives in
+[skills/migrations/zod-to-nuqs.md](skills/migrations/zod-to-nuqs.md):
 
-| Legacy                                 | New                                                       |
-| -------------------------------------- | --------------------------------------------------------- |
-| `useSafeQueryParams({ schema })`       | `useRouteQueryParams(route)` or `useQueryStates(parsers)` |
-| `z.coerce.number()` / `.int()`         | `parserSchema.float` / `parserSchema.integer`             |
-| `treatKeysAsArray: ['tag']`            | `tag: parserSchema.nativeArrayOf(parserSchema.string)`    |
-| `.default(x)` on the schema            | `parserSchema.x.withDefault(x)`                           |
-| `errors`                               | gone — invalid values fall back on the default            |
-| `setQueryParams(v, { push: true })`    | `setValues(v, { history: 'push' })`                       |
-| `route.withQueryParams<T>()` (phantom) | `route.withQueryParams(parsers)` (runtime-typed)          |
+| Legacy                              | New                                                       |
+| ----------------------------------- | --------------------------------------------------------- |
+| `useSafeQueryParams({ schema })`    | `useQueryStates(parsers)`                                 |
+| `z.coerce.number()` / `.int()`      | `parsersAs.parseAsFloat` / `parsersAs.parseAsInteger`     |
+| `treatKeysAsArray: ['tag']`         | `parsersAs.parseAsNativeArrayOf(parsersAs.parseAsString)` |
+| `.default(x)` on the schema         | `parsersAs.<parser>.withDefault(x)`                       |
+| `errors`                            | gone — invalid values fall back on the default            |
+| `setQueryParams(v, { push: true })` | `setValues(v, { history: 'push' })`                       |
+
+#### Agent-assisted migration
+
+The package ships an agent skill that runs this migration for you. Opt in from your project root:
+
+```jsonc title="opencode.json"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./node_modules/@scaleway/scouter/skills"],
+}
+```
+
+The skill fires whenever your agent meets `useSafeQueryParams` or `getSafeQueryParams`, and
+follows the [migration guide](skills/migrations/zod-to-nuqs.md) shipped with the version you have
+installed. On agents that don't read OpenCode skill sources, copy `skills/zod-to-nuqs` into your
+skills directory (e.g. `.claude/skills/`).
 
 ### useNavigate
 
