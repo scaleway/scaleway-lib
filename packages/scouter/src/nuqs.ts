@@ -18,6 +18,7 @@ export type {
   CreateSerializerOptions,
   GenericParser,
   GenericParserBuilder,
+  inferParserType,
   MultiParser,
   MultiParserBuilder,
   ParserMap,
