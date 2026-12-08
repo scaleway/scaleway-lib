@@ -29,14 +29,23 @@ return values.
 Done when: every call site compiles, and every inventoried key is either mapped or recorded as
 dropped with its reason.
 
-## Step 4 — Verify with this repo's own gates
+## Step 4 — Re-expose exported schema types
+
+For each inventoried schema whose type was exported — `export type ProjectsParams = z.infer<typeof
+ProjectsSchema>` — re-expose it from the parsers object with `inferParserType` imported from
+`@scaleway/scouter`: `export type ProjectsParams = inferParserType<typeof listParams>`.
+
+Done when: every `z.infer` on a migrated schema is replaced, and its consumers handle the new
+`null` per key — a key without `.withDefault` is `T | null`, a key with one is `T` — without casts.
+
+## Step 5 — Verify with this repo's own gates
 
 Run the repo's real typecheck, lint and test scripts — read them from its package.json — then
 search again for the three legacy names.
 
 Done when: all gates pass and the search comes back empty.
 
-## Step 5 — Report
+## Step 6 — Report
 
 Report the migrated call sites, every dropped key and why, and each behaviour change that needed
 a judgement call: removed `errors` handling, `keepExisting: false` rewrites, `null` vs `undefined`

@@ -21,6 +21,8 @@ const ProjectsSchema = z.object({
   tag: z.array(z.string()),
 })
 
+export type ProjectsParams = z.infer<typeof ProjectsSchema>
+
 const Projects = () => {
   const { queryParams, errors, setQueryParams } = useSafeQueryParams({
     schema: ProjectsSchema,
@@ -44,13 +46,16 @@ New nuqs API:
 
 ```tsx
 import { parsersAs, useQueryStates } from '@scaleway/scouter'
+import type { inferParserType } from '@scaleway/scouter'
 
 const listParams = {
   q: parsersAs.string,
   page: parsersAs.integer.withDefault(0),
   status: parsersAs.stringEnum(['active', 'archived']),
-  tag: parsersAs.nativeArrayOf(parsersAs.parseAsString),
+  tag: parsersAs.nativeArrayOf(parsersAs.string),
 }
+
+export type ProjectsParams = inferParserType<typeof listParams>
 
 const Projects = () => {
   const [{ q, page, status, tag }, setValues] = useQueryStates(listParams)
@@ -70,8 +75,8 @@ const Projects = () => {
 
 ## Mapping zod to parsersAs
 
-| Legacy (zod)                               | New (`parsersAs`)                                         |
-| ------------------------------------------ | --------------------------------------------------------- |
+| Legacy (zod)                               | New (`parsersAs`)                                          |
+| ------------------------------------------ | ---------------------------------------------------------- |
 | `z.string()`                               | `parseAs.string`                                           |
 | `z.coerce.number()`                        | `parseAs.float`                                            |
 | `z.coerce.number().int()`                  | `parseAs.integer`                                          |
@@ -83,8 +88,9 @@ const Projects = () => {
 | ISO datetime string                        | `parseAs.isoDateTime` (yields `Date`)                      |
 | epoch-milliseconds date                    | `parseAs.timestamp` (yields `Date`)                        |
 | `z.array(z.string())` + `treatKeysAsArray` | `parseAs.nativeArrayOf(parseAsString)`                     |
-| `.default(x)` on the schema                | `.withDefault(x)` on the parser                           |
+| `.default(x)` on the schema                | `.withDefault(x)` on the parser                            |
 | nested object (last resort)                | `parseAs.json(zodSchema)` (zod implements Standard Schema) |
+| `z.infer<typeof Schema>` (exported type)   | `inferParserType<typeof parsers>` (type-only import)       |
 
 ## Behaviour changes to apply
 
@@ -93,6 +99,9 @@ const Projects = () => {
   guards it forced (`queryParams.page ?? 0`).
 - `.withDefault(x)` makes the value non-null: an absent key yields the default. Legacy values were
   always partial (`number | undefined`).
+- The exported type stops lying: `z.infer<typeof Schema>` typed every key as always-set, while
+  `inferParserType<typeof parsers>` marks keys without `.withDefault` as `T | null` (keys with one
+  are `T`) — handle `null` where consumers of the old exported type assumed a value.
 - Writing a value equal to its default clears the key from the URL (`clearOnDefault`, on by
   default) — URLs stay canonical.
 - `null` clears a key while `undefined` leaves it untouched. The legacy `setQueryParams` treated
