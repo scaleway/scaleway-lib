@@ -13,7 +13,8 @@
     "directory": "packages/scouter"
   },
   "files": [
-    "dist/"
+    "dist/",
+    "skills/"
   ],
   "type": "module",
   "sideEffects": false,
@@ -33,6 +34,7 @@
   },
   "dependencies": {
     "history": "catalog:",
+    "nuqs": "catalog:",
     "regexparam": "catalog:"
   },
   "devDependencies": {
