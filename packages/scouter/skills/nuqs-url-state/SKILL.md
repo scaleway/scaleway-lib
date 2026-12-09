@@ -1,6 +1,6 @@
 ---
-name: zod-to-nuqs-state
-description: Second pass of the scouter zod-to-nuqs migration — consolidate local state seeded from query params into URL state with .withDefault, per-site user choice.
+name: nuqs-url-state
+description: Consolidate local state seeded from query params into URL state with .withDefault, per-site user choice.
 disable-model-invocation: true
 ---
 
@@ -21,7 +21,7 @@ nothing new.
 
 ## Step 2 — Read the guide
 
-Read `../migrations/zod-to-nuqs-state.md`, relative to this skill's directory.
+Read `../migrations/nuqs-url-state.md`, relative to this skill's directory.
 
 Done when: for each inventoried site you can state what consolidation changes — live binding, URL
 writes, `clearOnDefault` — and which sites must stay local (drafts applied on submit).

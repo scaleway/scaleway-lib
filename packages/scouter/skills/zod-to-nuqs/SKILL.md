@@ -50,5 +50,5 @@ Done when: all gates pass and the search comes back empty.
 Report the migrated call sites, every dropped key and why, and each behaviour change that needed
 a judgement call: removed `errors` handling, `keepExisting: false` rewrites, `null` vs `undefined`
 on clears, and `push: true` calls. Also report the call sites seeding local state from a
-query-param value (`useState(q ?? '')`), and offer the `zod-to-nuqs-state` skill — consolidating
+query-param value (`useState(q ?? '')`), and offer the `nuqs-url-state` skill — consolidating
 that state into the URL is a per-site user choice, the follow-up to this migration.
