@@ -1,5 +1,15 @@
 # @scaleway/scouter
 
+## 2.1.0
+
+### Minor Changes
+
+- [#4242](https://github.com/scaleway/scaleway-lib/pull/4242) [`e05caf8`](https://github.com/scaleway/scaleway-lib/commit/e05caf8e7c1ae8e739cce5fc7c4074c83711a42d) Thanks [@philibea](https://github.com/philibea)! - Add a nuqs-based query params system to the main entry: `useQueryState`/`useQueryStates` with typed values (numbers, enums, dates, arrays as repeated keys `?tag=a&tag=b`), defaults (`.withDefault(x)`), throttled batched URL updates, and a shared route/pages contract. Exports the `inferParserType` type helper to re-expose a parsers record as a type — the `z.infer` replacement for migrated call sites.
+  
+  Add 2 skills:
+  - zod-to-nuqs: Migrate @scaleway/scouter query params from the deprecated zod API to the nuqs API
+  - nuqs-url-state Consolidate local state seeded from query params into URL state with .withDefault, per-site user choice.
+
 ## 2.0.0
 
 ### Major Changes
