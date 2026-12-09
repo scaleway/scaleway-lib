@@ -1,13 +1,9 @@
 import { defineConfig, mergeConfig } from 'tsdown'
-import { defaultConfig } from '../../tsdown.config.ts'
+import { nodeConfig } from '../../tsdown.config.ts'
 
 export default mergeConfig(
-  defaultConfig,
+  nodeConfig,
   defineConfig({
-    exports: false,
-    dts: false,
-    platform: 'node',
-    target: ['node24'],
     entry: 'src/cli.ts',
   }),
 )

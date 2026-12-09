@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import { defineConfig, mergeConfig } from 'tsdown'
 
 export const defaultConfig = defineConfig({
   dts: true,
@@ -9,3 +9,13 @@ export const defaultConfig = defineConfig({
   unbundle: true,
   exports: true,
 })
+
+export const nodeConfig = mergeConfig(
+  defaultConfig,
+  defineConfig({
+    dts: false,
+    exports: false,
+    platform: 'node',
+    target: ['node24'],
+  }),
+)
