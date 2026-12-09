@@ -66,9 +66,6 @@ cleanupUnusedCatalogs: true
 optimisticRepeatInstall: false
 autoDedupe: true
 
-allowBuilds:
-  esbuild: true
-
 peerDependencyRules:
   allowedVersions:
     '@types/react': 18 || 19
@@ -83,3 +80,10 @@ supportedArchitectures:
 
 minimumReleaseAgeExclude:
   - '@scaleway/sdk-*'
+
+permissions:
+  tsdown:
+    skills: true
+skills:
+  dirs:
+    - .opencode/skills
