@@ -23,9 +23,6 @@
   "publishConfig": {
     "access": "public"
   },
-  "scripts": {
-    "prepublishOnly": "pnpm run build"
-  },
   "dependencies": {
     "yaml": "catalog:"
   },
