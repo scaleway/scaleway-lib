@@ -108,8 +108,8 @@ object. Every scouter router mounts the adapter for you, so the hooks work out o
 import { BrowserRouter, parsersAs, useQueryStates } from '@scaleway/scouter'
 
 const listParams = {
-  page: parsersAs.parseAsInteger.withDefault(1),
-  q: parsersAs.parseAsString,
+  page: parsersAs.integer.withDefault(1),
+  q: parsersAs.string,
 }
 
 const Projects = () => {
@@ -139,18 +139,18 @@ Updates go through the router's history instance — `useLocation`, `Prompt` and
 see them like any navigation.
 
 **Unstable foundation:** the adapter builds on nuqs's `unstable_createAdapterProvider` /
-`unstable_AdapterInterface`, which nuqs's own docs call not yet stable and subject to change in a
+`unstable_AdapterInterface`, which nuqs's [own docs](https://nuqs.dev/registry/adapter-react-router-v5) call not yet stable and subject to change in a
 minor or patch release (outside SemVer) — and nuqs plans to drop react-router v5-style support in
 3.0. nuqs is pinned to `2.10.3` in the pnpm catalog (`catalogMode: strict`): treat any nuqs bump
 as a potentially breaking change and re-check the adapter against upstream.
 
 **Non-flat state** — two patterns, plus an escape hatch:
 
-- separate flat keys when bounds are independent: `{ min: parsersAs.parseAsIsoDate, max: parsersAs.parseAsIsoDate }`
-- single-key ranges when bounds change together: `parsersAs.parseAsDateRange('~')` / `parsersAs.parseAsNumberRange('~')`
+- separate flat keys when bounds are independent: `{ min: parsersAs.isoDate, max: parsersAs.isoDate }`
+- single-key ranges when bounds change together: `parsersAs.dateRange('~')` / `parsersAs.numberRange('~')`
   (`?price=10~50`) — the custom separator must not occur inside the values: the default `~` is
   safe, `-` breaks ISO date ranges (they parse as `null`, not garbage)
-- `parsersAs.parseAsJson(schema)` as a last resort for genuinely nested state
+- `parsersAs.json(schema)` as a last resort for genuinely nested state
 
 **Differences with `useSafeQueryParams`**:
 
@@ -169,14 +169,14 @@ as a potentially breaking change and re-check the adapter against upstream.
 Translation table for a gradual migration — the full guide with before/after examples lives in
 [skills/migrations/zod-to-nuqs.md](skills/migrations/zod-to-nuqs.md):
 
-| Legacy                              | New                                                       |
-| ----------------------------------- | --------------------------------------------------------- |
-| `useSafeQueryParams({ schema })`    | `useQueryStates(parsers)`                                 |
-| `z.coerce.number()` / `.int()`      | `parsersAs.parseAsFloat` / `parsersAs.parseAsInteger`     |
-| `treatKeysAsArray: ['tag']`         | `parsersAs.parseAsNativeArrayOf(parsersAs.parseAsString)` |
-| `.default(x)` on the schema         | `parsersAs.<parser>.withDefault(x)`                       |
-| `errors`                            | gone — invalid values fall back on the default            |
-| `setQueryParams(v, { push: true })` | `setValues(v, { history: 'push' })`                       |
+| Legacy                              | New                                            |
+| ----------------------------------- | ---------------------------------------------- |
+| `useSafeQueryParams({ schema })`    | `useQueryStates(parsers)`                      |
+| `z.coerce.number()` / `.int()`      | `parsersAs.asFloat` / `parsersAs.integer`      |
+| `treatKeysAsArray: ['tag']`         | `parsersAs.nativeArrayOf(parsersAs.string)`    |
+| `.default(x)` on the schema         | `parsersAs.<parser>.withDefault(x)`            |
+| `errors`                            | gone — invalid values fall back on the default |
+| `setQueryParams(v, { push: true })` | `setValues(v, { history: 'push' })`            |
 
 #### Agent-assisted migration
 

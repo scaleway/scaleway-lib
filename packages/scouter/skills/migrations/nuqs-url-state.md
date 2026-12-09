@@ -45,14 +45,3 @@ rename binds the whole values object to your state, not the string.
 Draft values applied on submit — a search box writing the URL only when the user presses Search —
 keep the seeded `useState`: the URL should not track every keystroke. Consolidate only sites where
 the URL is meant to be the live state.
-
-## Rate-limiting keystroke writes
-
-An input bound to URL state rewrites the URL per keystroke. Cap the frequency:
-
-```tsx
-setSearchWords(value, { limitUrlUpdates: throttle(100) })
-```
-
-`throttle` and `debounce` are re-exported by `@scaleway/scouter`. The zod-to-parsersAs mapping lives
-in `zod-to-nuqs.md`, next to this guide.

@@ -51,4 +51,4 @@ Done when: all gates pass and only the kept-local sites remain.
 ## Step 6 — Report
 
 Report every consolidated site and every kept-local site with the user's reason, plus each URL-write
-path added (throttle value, history mode).
+path added ( value, history mode).

@@ -109,7 +109,7 @@ test('matches using nextContext when updating', () => {
 
   render(
     <Router history={history}>
-      <Route path="/sushi/:roll" render={({ match }) => <h1>{match.params.roll}</h1>} />
+      <Route path="/sushi/:roll" render={({ match }) => <h1>{match.params['roll']}</h1>} />
     </Router>,
   )
 
@@ -124,7 +124,7 @@ describe('with dynamic segments in the path', () => {
   it('decodes them', () => {
     render(
       <MemoryRouter initialEntries={['/a%20dynamic%20segment']}>
-        <Route path="/:id" render={({ match }) => <h1>{match.params.id}</h1>} />
+        <Route path="/:id" render={({ match }) => <h1>{match.params['id']}</h1>} />
       </MemoryRouter>,
     )
 
