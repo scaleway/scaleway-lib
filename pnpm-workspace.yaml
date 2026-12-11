@@ -37,7 +37,7 @@ catalog:
   intl-messageformat: 12.2.1
   jsdom: 31.0.1
   lint-staged: 17.7.0
-  oxfmt: 0.81.0
+  oxfmt: 0.82.0
   oxlint: 1.96.0
   publint: 0.3.25
   react: 19.3.1
