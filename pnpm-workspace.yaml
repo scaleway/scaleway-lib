@@ -57,7 +57,7 @@ catalog:
   pkg-pr-new: 0.0.95
   memfs: 4.80.1
   nuqs: 2.10.3
-  tsrs: 7.1.0-rc.1
+  tsrs: 7.1.0-rc.2
 
 catalogMode: strict
 cleanupUnusedCatalogs: true
