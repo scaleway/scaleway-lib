@@ -25,6 +25,7 @@ import {
   alphanumDots,
   alphanumLowercase,
   alphanumPlusDashUnderscore,
+  alphanumSpaces,
   alphaUpperUnderscore,
   annotationsKeyValueRegex,
   ascii,
@@ -1692,6 +1693,32 @@ describe('@regex', () => {
       ['example..com', false],
     ])('should match %s → %s', (input, expected) => {
       expect(urlWithoutProtocol.test(input)).toBe(expected)
+    })
+  })
+
+  describe('regex alphanumSpaces', () => {
+    it.each([
+      [asciiLetters, true],
+      [asciiLowercase, true],
+      [asciiUppercase, true],
+      [digitsTest, true],
+      [emailTest, false],
+      [octdigits, true],
+      [fourDigitsTest, true],
+      [hexdigits, true],
+      [printable, false],
+      [phoneTest, false],
+      [punctuation, false],
+      [whitespace, true],
+      [cronTest, false],
+      [macAddress1, false],
+      ['', true],
+      [' ', true],
+      ['\t\n', true],
+      ['a', true],
+      [' a', true],
+    ])('should match regex %s to be %s', (string, expected) => {
+      expect(alphanumSpaces.test(string)).toBe(expected)
     })
   })
 })
