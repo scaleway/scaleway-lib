@@ -211,8 +211,8 @@ catalogs:
       specifier: 2.19.0
       version: 2.19.0
     '@scaleway/sdk-iam':
-      specifier: 2.23.2
-      version: 2.23.2
+      specifier: 2.24.0
+      version: 2.24.0
     '@segment/analytics-next':
       specifier: 1.84.4
       version: 1.84.4
@@ -457,7 +457,7 @@ importers:
     dependencies:
       '@scaleway/sdk-iam':
         specifier: 'catalog:'
-        version: 2.23.2(@scaleway/sdk-client@2.19.0)
+        version: 2.24.0(@scaleway/sdk-client@2.19.0)
       cookie:
         specifier: 'catalog:'
         version: 2.0.2
@@ -1508,8 +1508,8 @@ packages:
   '@scaleway/sdk-client@2.19.0':
     resolution: {integrity: sha512-O/Nqp5wlGDJokGY1IeBs7agoBqFBW2t9qSKDYQxReHkdtRADWQApu0nOP6OKKSrKsed1zKfkYVQ2B34lAe/Ukg==}
 
-  '@scaleway/sdk-iam@2.23.2':
-    resolution: {integrity: sha512-0Ax3ps48bag7jGnXVV5PbV3IiuPYbE0zfYxtpqYRu8z2Em0JM+YmV4NLFl/L77MG2IwiBX6coFmE3iwk5OPw8Q==}
+  '@scaleway/sdk-iam@2.24.0':
+    resolution: {integrity: sha512-IpD1evLizuDgpfN+KK26t7JdBi8U/PCmz14rDnylxJOqm1R9hehlPIgcpjzZratvzygh3Nf2T2oqfhjWaeziyQ==}
     peerDependencies:
       '@scaleway/sdk-client': ^2.19.0
 
@@ -3591,7 +3591,7 @@ snapshots:
 
   '@scaleway/sdk-client@2.19.0': {}
 
-  '@scaleway/sdk-iam@2.23.2(@scaleway/sdk-client@2.19.0)':
+  '@scaleway/sdk-iam@2.24.0(@scaleway/sdk-client@2.19.0)':
     dependencies:
       '@scaleway/random-name': 6.0.2
       '@scaleway/sdk-client': 2.19.0
