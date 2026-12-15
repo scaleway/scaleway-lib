@@ -25,6 +25,7 @@ export const alphanumDots: RegExp = /^[a-zA-Z0-9.]*$/v
 export const alphanumLowercase: RegExp = /^[a-z0-9]+$/v
 export const absoluteLinuxPath: RegExp = /(?:^\/$|^(?:\/[a-zA-Z0-9_]+)*$)/v
 export const alphanumPlusDashUnderscore: RegExp = /^[a-zA-Z0-9+\-_]*$/v
+export const alphanumSpaces: RegExp = /^[a-zA-Z0-9\s]*$/v
 
 // oxlint-disable-next-line eslint/no-control-regex
 export const ascii: RegExp = /^[\u0000-\u007F]+$/v
