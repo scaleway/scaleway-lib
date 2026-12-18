@@ -1,5 +1,11 @@
 # Change Log
 
+## 6.4.0
+
+### Minor Changes
+
+- [#4268](https://github.com/scaleway/scaleway-lib/pull/4268) [`1690f2f`](https://github.com/scaleway/scaleway-lib/commit/1690f2fd9236db4e4d7ad8e1e10ccc6bf1f55cf9) Thanks [@JulienSaguez](https://github.com/JulienSaguez)! - feat(regex): add regex alphanumSpaces
+
 ## 6.3.1
 
 ### Patch Changes
