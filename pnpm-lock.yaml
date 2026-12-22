@@ -259,8 +259,8 @@ catalogs:
       specifier: 8.0.2
       version: 8.0.2
     filesize:
-      specifier: 11.0.37
-      version: 11.0.37
+      specifier: 11.0.38
+      version: 11.0.38
     happy-dom:
       specifier: 21.0.4
       version: 21.0.4
@@ -635,7 +635,7 @@ importers:
     dependencies:
       filesize:
         specifier: 'catalog:'
-        version: 11.0.37
+        version: 11.0.38
       intl-messageformat:
         specifier: 'catalog:'
         version: 12.2.2
@@ -2089,8 +2089,8 @@ packages:
   fflate@0.8.3:
     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
-  filesize@11.0.37:
-    resolution: {integrity: sha512-LlPL6iV6cl6E238oBqem5CDB93K/aG+uGEbDnlxzWQxkyonJeZ2Dc+cwQh8WK0Pu4uok2PjWaPlMinh/CQjmUA==}
+  filesize@11.0.38:
+    resolution: {integrity: sha512-2nYDIwV6AwLIJjUsbD3jK5hshJhHiHoHPkKurI2kxS/vpMY3SJ6277v4OV7bX+0HGKj09xHe19potAoUJPhXtA==}
     engines: {node: '>= 10.8.0'}
 
   fsevents@2.3.3:
@@ -3986,7 +3986,7 @@ snapshots:
 
   fflate@0.8.3: {}
 
-  filesize@11.0.37: {}
+  filesize@11.0.38: {}
 
   fsevents@2.3.3:
     optional: true
