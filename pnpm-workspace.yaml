@@ -15,7 +15,7 @@ catalog:
   '@growthbook/growthbook-react': 2.2.0
   '@manypkg/cli': 0.25.1
   '@rudderstack/analytics-js': 3.37.1
-  '@scaleway/sdk-client': 2.19.0
+  '@scaleway/sdk-client': 2.20.0
   '@scaleway/sdk-iam': 2.24.0
   '@segment/analytics-next': 1.84.4
   '@testing-library/jest-dom': 8.0.0
