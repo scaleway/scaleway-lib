@@ -1,5 +1,11 @@
 # @scaleway/oxfmt-config
 
+## 1.1.8
+
+### Patch Changes
+
+- [#4293](https://github.com/scaleway/scaleway-lib/pull/4293) [`301e1ee`](https://github.com/scaleway/scaleway-lib/commit/301e1ee57e5cb07b3ca8b5a6217a6209e79b545b) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `deepmerge-ts` to `8.0.3`.
+
 ## 1.1.7
 
 ### Patch Changes

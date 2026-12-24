@@ -1,5 +1,15 @@
 # Change Log
 
+## 10.0.2
+
+### Patch Changes
+
+- [#4285](https://github.com/scaleway/scaleway-lib/pull/4285) [`95a12dc`](https://github.com/scaleway/scaleway-lib/commit/95a12dc850dee009a4caf3dabb467978393d73b1) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `filesize` to `11.0.38`.
+
+- [#4294](https://github.com/scaleway/scaleway-lib/pull/4294) [`2ba80cc`](https://github.com/scaleway/scaleway-lib/commit/2ba80cc8aa1a3ba1143ae35fd409305d3622c6d1) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `intl-messageformat` to `13.0.0`.
+
+- [#4292](https://github.com/scaleway/scaleway-lib/pull/4292) [`e402664`](https://github.com/scaleway/scaleway-lib/commit/e40266403635c13b89def9d280f485e31e095396) Thanks [@renovate](https://github.com/apps/renovate)! - Updated dependency `intl-messageformat` to `12.2.2`.
+
 ## 10.0.1
 
 ### Patch Changes
