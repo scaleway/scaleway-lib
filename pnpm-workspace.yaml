@@ -27,7 +27,7 @@ catalog:
   '@vitejs/plugin-react': 6.3.1
   '@vitest/coverage-istanbul': 5.1.2
   awesome-phonenumber: 7.8.0
-  browserslist: 4.29.6
+  browserslist: 4.30.0
   cookie: 2.0.2
   date-fns: 4.4.0
   deepmerge-ts: 8.0.3
