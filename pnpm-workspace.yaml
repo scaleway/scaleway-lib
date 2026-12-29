@@ -30,7 +30,7 @@ catalog:
   browserslist: 4.30.0
   cookie: 2.0.2
   date-fns: 4.4.0
-  deepmerge-ts: 8.0.3
+  deepmerge-ts: 9.0.0
   filesize: 11.0.40
   happy-dom: 21.0.4
   history: 5.3.0
