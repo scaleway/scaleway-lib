@@ -256,8 +256,8 @@ catalogs:
       specifier: 4.4.0
       version: 4.4.0
     deepmerge-ts:
-      specifier: 8.0.3
-      version: 8.0.3
+      specifier: 9.0.0
+      version: 9.0.0
     filesize:
       specifier: 11.0.40
       version: 11.0.40
@@ -509,7 +509,7 @@ importers:
     dependencies:
       deepmerge-ts:
         specifier: 'catalog:'
-        version: 8.0.3
+        version: 9.0.0
     devDependencies:
       oxfmt:
         specifier: 'catalog:'
@@ -2003,8 +2003,8 @@ packages:
     resolution: {integrity: sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==}
     engines: {node: '>=4.0.0'}
 
-  deepmerge-ts@8.0.3:
-    resolution: {integrity: sha512-akKjGyLp+T+3Qri8/wwvjtQl6AeQFd2Md9+N0l3Qn0Mf1YjM4GtruoE8ZuF8/KEH1dQJN905XhEFTDd9yAuF/Q==}
+  deepmerge-ts@9.0.0:
+    resolution: {integrity: sha512-7BQ3Z4lRn/RnUaMYFEr8o8kwpebOwNM/LApISRI8KQSlQ+ofj7oUh0jp4gYOC1sLI/Oy3b9vgAoJ4CeabWtpWQ==}
     engines: {node: '>=16.9.0'}
 
   defu@6.1.7:
@@ -3927,7 +3927,7 @@ snapshots:
 
   deep-extend@0.6.0: {}
 
-  deepmerge-ts@8.0.3: {}
+  deepmerge-ts@9.0.0: {}
 
   defu@6.1.7: {}
 
