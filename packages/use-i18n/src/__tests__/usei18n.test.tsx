@@ -25,6 +25,7 @@ type NamespaceLocale = {
 type OnTranslateError = ComponentProps<typeof I18n>['onTranslateError']
 type OnLoadTranslationError = Exclude<ComponentProps<typeof I18n>['onLoadTranslationError'], undefined>
 
+// oxlint-disable-next-line prefer-includes
 const isDefaultLocalesSupported = (locale: string): locale is Locales => ListLocales.some(item => item === locale)
 
 // `fr-FR` is a valid `Locales` but this predicate deliberately doesn't support it
